@@ -1,0 +1,213 @@
+<!doctype html>  <html lang="id">  
+<head>  
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">  
+<meta name="theme-color" content="#0b1020">  
+<title>Affiliate Creator Studio</title>  
+<style>  
+:root{--bg:#0b1020;--panel:#121a2d;--panel2:#18233a;--line:#263550;--text:#edf3ff;--muted:#91a1bc;--blue:#7aa7ff;--green:#4ed6a0;--yellow:#f4c96b;--red:#ff7d8a}  
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}  
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:10px 14px;background:var(--blue);color:#081326;font-weight:700}  
+button.secondary{background:#24324c;color:var(--text);border:1px solid var(--line)}button.danger{background:#4a2632;color:#ffdce1}  
+.app{display:grid;grid-template-columns:245px 1fr;min-height:100vh}.side{background:#0e1628;border-right:1px solid var(--line);padding:22px 14px;position:sticky;top:0;height:100vh}  
+.brand{font-size:17px;font-weight:800;margin:0 8px 24px}.brand span{color:var(--blue)}.nav{display:grid;gap:7px}.nav button{background:transparent;color:var(--muted);text-align:left;font-weight:600}.nav button.active,.nav button:hover{background:#1a2944;color:var(--text)}  
+.side-note{position:absolute;bottom:18px;left:18px;right:18px;color:var(--muted);font-size:12px}  
+main{padding:26px;max-width:1400px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:24px}.eyebrow{color:var(--blue);font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}h1{font-size:26px;margin:3px 0}h2{font-size:18px;margin:0 0 14px}.muted{color:var(--muted)}.pill{font-size:11px;border:1px solid var(--line);border-radius:30px;padding:4px 9px;color:var(--muted)}  
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.two{display:grid;grid-template-columns:1.2fr .8fr;gap:14px;margin-top:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;min-width:0}.metric{font-size:26px;font-weight:800;margin-top:7px}.metric-label{font-size:13px;color:var(--muted)}.section{display:none}.section.active{display:block}.card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}  
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:600}td{overflow-wrap:anywhere}.table-wrap{overflow:auto}  
+.formrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}label{display:grid;gap:5px;color:var(--muted);font-size:12px;margin-bottom:10px}input,select,textarea{width:100%;padding:10px 11px;border-radius:9px;border:1px solid var(--line);background:#0d1526;color:var(--text)}textarea{min-height:100px;resize:vertical}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}  
+.agent-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.agent{background:var(--panel2);border:1px solid var(--line);border-radius:13px;padding:14px}.agent strong{display:block}.agent small{color:var(--muted)}.output{white-space:pre-wrap;background:#0b1425;border:1px solid var(--line);padding:13px;border-radius:10px;margin-top:12px;min-height:65px}  
+.notice{background:#2a281b;border:1px solid #65552a;color:#f8df9c;padding:12px;border-radius:12px;font-size:13px;margin:0 0 15px}  
+.empty{padding:22px;text-align:center;color:var(--muted)}.bar{height:9px;border-radius:10px;background:#263550;overflow:hidden}.bar span{display:block;height:100%;background:var(--green)}  
+.mobilebar{display:none}.small{font-size:12px}.right{display:flex;gap:8px;align-items:center}  
+@media(max-width:850px){.app{display:block}.side{display:none}main{padding:18px 14px 90px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}.mobilebar{display:grid;position:fixed;bottom:0;left:0;right:0;background:#0e1628;border-top:1px solid var(--line);grid-template-columns:repeat(6,1fr);padding:6px;z-index:5}.mobilebar button{background:transparent;color:var(--muted);padding:8px 2px;font-size:11px}.mobilebar button.active{color:var(--blue)}.agent-grid{grid-template-columns:1fr}.top{align-items:flex-start}.top h1{font-size:22px}}  
+@media(max-width:420px){.grid{gap:9px}.card{padding:13px}.metric{font-size:22px}.formrow{grid-template-columns:1fr}}  /* ===== 3D AI OFFICE ===== */
+.office-wrap{background:linear-gradient(145deg,#071329,#101f3c 55%,#091326);border:1px solid #29466e;border-radius:20px;padding:16px;overflow:hidden;position:relative}
+.office-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.office-scene{height:440px;position:relative;perspective:1000px;perspective-origin:50% 42%;overflow:hidden;border-radius:16px;background:radial-gradient(ellipse at 50% 60%,#1b4770 0,#102541 42%,#081326 78%)}
+.office-scene:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 49.7%,#4aa8ff22 50%,transparent 50.3%),linear-gradient(0deg,transparent 49.7%,#4aa8ff18 50%,transparent 50.3%);background-size:44px 44px;opacity:.35}
+.office-backwall{position:absolute;left:8%;right:8%;top:7%;height:42%;border:2px solid #4b9fe8;border-radius:18px 18px 5px 5px;background:linear-gradient(145deg,#132d4cdd,#071326ee);box-shadow:0 0 30px #168cff55,inset 0 0 30px #168cff22;transform:rotateX(-3deg)}
+.office-sign{text-align:center;color:#ffe4a0;font-weight:900;letter-spacing:.08em;text-shadow:0 0 14px #ffc75c;margin-top:12px;font-size:clamp(13px,2.5vw,22px)}
+.office-screen{margin:12px auto 0;width:70%;height:54%;border:1px solid #45a9ff;border-radius:8px;background:radial-gradient(ellipse,#164b7b,#06152b);box-shadow:0 0 20px #148dff66;display:flex;align-items:center;justify-content:space-evenly;color:#75c8ff;font-size:clamp(10px,1.7vw,15px);text-align:center}
+.office-floor{position:absolute;left:-10%;right:-10%;bottom:-28%;height:66%;background:repeating-linear-gradient(90deg,#193958 0 2px,transparent 2px 70px),repeating-linear-gradient(0deg,#193958 0 2px,transparent 2px 70px),linear-gradient(135deg,#152b47,#071326);transform:rotateX(62deg);transform-origin:top center;border-top:2px solid #4eb7ff;box-shadow:0 -10px 40px #168cff33}
+.office-platform{position:absolute;left:50%;top:60%;transform:translate(-50%,-50%) rotateX(55deg);width:190px;height:110px;border:4px solid #47baff;border-radius:50%;background:radial-gradient(ellipse,#173f68,#071326 70%);box-shadow:0 0 28px #168cff99}
+.office-platform:after{content:"AI";position:absolute;inset:0;display:grid;place-items:center;color:#8be0ff;font-size:36px;font-weight:900;text-shadow:0 0 18px #168cff;transform:rotateX(-55deg)}
+.office-desk{position:absolute;width:112px;min-height:104px;transform-style:preserve-3d;text-align:center;cursor:pointer;transition:transform .2s;z-index:3}
+.office-desk:hover{transform:translateY(-7px) scale(1.04)}
+.office-desk .person{font-size:37px;line-height:1.2;filter:drop-shadow(0 5px 3px #0009)}
+.office-desk .monitor{height:27px;margin:-1px auto 4px;width:70px;border:2px solid #68c7ff;border-radius:5px;background:linear-gradient(135deg,#163e65,#061326);box-shadow:0 0 12px #168cff88;color:#83d9ff;font-size:12px;padding:3px}
+.office-desk .desk-label{font-size:10px;line-height:1.2;color:#e9f5ff;background:#102846eF;border:1px solid #398ed0;border-radius:7px;padding:5px 3px;box-shadow:0 4px 12px #0008}
+.office-desk .desk-label b{display:block;color:#8ed8ff;font-size:11px}
+.office-desk.manager{left:50%;top:66%;transform:translate(-50%,-50%) scale(1.13);z-index:5}
+.office-desk.manager:hover{transform:translate(-50%,-57%) scale(1.17)}
+.office-desk.manager .person{font-size:43px}
+.office-desk.agent-pos-0{left:5%;top:57%}.office-desk.agent-pos-1{left:19%;top:50%}.office-desk.agent-pos-2{left:33%;top:57%}.office-desk.agent-pos-3{right:33%;top:57%}.office-desk.agent-pos-4{right:19%;top:50%}.office-desk.agent-pos-5{right:5%;top:57%}.office-desk.agent-pos-6{left:12%;top:75%}.office-desk.agent-pos-7{left:30%;top:78%}.office-desk.agent-pos-8{right:30%;top:78%}.office-desk.agent-pos-9{right:12%;top:75%}
+.office-desk.selected .desk-label{border-color:#ffe08a;box-shadow:0 0 16px #ffc85c99}
+.office-hint{position:absolute;bottom:9px;left:0;right:0;text-align:center;color:#b8d9f7;font-size:11px;z-index:6}
+.office-controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.office-agent-list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:12px}
+.office-agent-chip{background:#102541;border:1px solid #2c527c;border-radius:10px;padding:9px 5px;color:#eaf5ff;text-align:center;font-size:11px}
+.office-agent-chip span{display:block;font-size:22px}
+@media(max-width:700px){.office-scene{height:510px}.office-desk{width:82px}.office-desk .person{font-size:29px}.office-desk .desk-label{font-size:9px}.office-desk .desk-label b{font-size:10px}.office-desk .monitor{width:58px;height:23px}.office-desk.agent-pos-0{left:1%;top:48%}.office-desk.agent-pos-1{left:17%;top:43%}.office-desk.agent-pos-2{left:33%;top:48%}.office-desk.agent-pos-3{right:33%;top:48%}.office-desk.agent-pos-4{right:17%;top:43%}.office-desk.agent-pos-5{right:1%;top:48%}.office-desk.agent-pos-6{left:4%;top:72%}.office-desk.agent-pos-7{left:25%;top:77%}.office-desk.agent-pos-8{right:25%;top:77%}.office-desk.agent-pos-9{right:4%;top:72%}.office-desk.manager{top:62%}.office-agent-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ISOMETRIC SIMULATION OFFICE */
+.office-wrap{background:#101a2b;border:1px solid #31435c;border-radius:18px;padding:14px;overflow:hidden}
+.office-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.office-world{position:relative;width:100%;height:min(68vh,620px);min-height:390px;background:linear-gradient(#b8c5d2,#d9e0e5);border:1px solid #526a83;border-radius:14px;overflow:hidden;touch-action:pan-y}
+#officeCanvas{display:block;width:100%;height:100%;outline:none;background:linear-gradient(145deg,#dce5ec,#9eafbd)}
+.office-hud{position:absolute;left:10px;right:10px;top:10px;display:flex;justify-content:space-between;gap:8px;pointer-events:none;flex-wrap:wrap}
+.office-hud span{background:#101b2ddd;color:#eaf3ff;border:1px solid #ffffff35;border-radius:9px;padding:6px 9px;font-size:11px;backdrop-filter:blur(8px)}
+.office-controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}
+.office-agent-list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin-top:10px}
+.office-agent-chip{background:#17263a;border:1px solid #344e6b;border-radius:9px;padding:8px 4px;color:#eaf5ff;text-align:center;font-size:10px}
+.office-agent-chip span{display:block;font-size:19px}
+.office-agent-chip.selected{border-color:#f3c96b;box-shadow:0 0 0 1px #f3c96b66}
+.office-selected{margin-top:10px;background:#0d192b;border:1px solid #334b68;border-radius:12px;padding:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.office-selected strong{color:#8ed4ff}
+@media(max-width:700px){.office-world{height:510px;min-height:420px}.office-agent-list{grid-template-columns:repeat(2,minmax(0,1fr))}.office-wrap{padding:9px}}
+
+</style></head>
+
+<body>  
+<div class="app">  
+<aside class="side"><div class="brand">✦ Affiliate <span>Creator</span><br>Studio</div><nav class="nav" id="sideNav">  
+<button class="active" data-page="dashboard">▦ &nbsp; Dashboard</button><button data-page="office3d">🏢 &nbsp; Kantor 3D</button><button data-page="products">▣ &nbsp; Produk</button><button data-page="content">✎ &nbsp; Konten</button><button data-page="transactions">↗ &nbsp; Transaksi</button><button data-page="agents">✧ &nbsp; 30 Profil Agen</button><button data-page="reports">▤ &nbsp; Laporan</button><button data-page="settings">⚙ &nbsp; Pengaturan</button></nav>  
+<div class="side-note">Versi awal • Data tersimpan di perangkat ini<br><span class="pill">Local demo</span></div></aside>  
+<main>  
+<header class="top"><div><div class="eyebrow">Creator workspace</div><h1 id="pageTitle">Dashboard</h1><div class="muted small">Kelola produk, konten, dan performa affiliate.</div></div><div class="right"><span class="pill">● Offline-ready</span></div></header>  
+<div class="notice">VICTORIA AI — NEXUS ONE • 30 profil agen terhubung ke Worker. Eksekusi kantor otomatis saat ini tersedia untuk Affiliate Empire (10 agen); divisi Clipper dan Forex dijalankan per agen. Data produk dan transaksi tersimpan di browser HP ini.</div>  <section id="office3d" class="section">  
+ <div class="office-wrap">  
+  <div class="office-top"><div><div class="eyebrow">Virtual headquarters</div><h2 style="margin:3px 0">VICTORIA AI — NEXUS ONE</h2><div class="small muted">Dashboard kantor virtual. Daftar 30 profil dibagi ke tiga divisi. Visual 3D yang tersedia merupakan simulasi, bukan status eksekusi cloud.</div></div><span class="pill">✦ Affiliate Creator Studio</span></div>  
+  <div class="office-world" id="officeWorld"><canvas id="officeCanvas" aria-label="Simulasi kantor 3D"></canvas><div class="office-hud"><span>🏢 LANTAI 01 • AI OFFICE</span><span id="officeClock">● MEMUAT SIMULASI</span></div></div>  
+  <div class="office-controls"><button onclick="officeSetMode('work')">▶ Mulai bekerja</button><button class="secondary" onclick="officeSetMode('meeting')">👥 Mulai rapat</button><button class="secondary" onclick="officeResetView()">↻ Atur sudut kamera</button><button class="secondary" onclick="go('agents')">Pusat kendali AI</button></div>  
+  <div class="office-selected"><div><div class="small muted">AGEN TERPILIH</div><strong id="officeSelectedName">Victoria • Chief Manager</strong><div class="small muted" id="officeSelectedStatus">Siap menerima instruksi</div></div><button onclick="officeSendSelectedToAgents()">Beri tugas</button></div>  
+  <div class="office-agent-list" id="officeAgentList"></div>  
+ </div>  
+ <div class="card" style="margin-top:14px"><div class="card-head"><h2>Meja Direktur – Victoria</h2><span class="pill">Chief Manager</span></div><p class="muted small">Kirim satu brief untuk menjalankan alur Affiliate Empire melalui Worker. Clipper Command dan Forex Quantum saat ini dijalankan satu agen per permintaan.</p><label>Instruksi untuk Affiliate Empire<textarea id="allAgentContext" placeholder="Contoh: Riset produk botol minum 1 liter dan susun strategi konten affiliate."></textarea></label><button onclick="runAllAgents()">Jalankan 10 Agen Affiliate</button><div id="allAgentOutput" class="output">Laporan kerja kantor akan muncul di sini.</div></div>  
+</section>  <section id="dashboard" class="section active">  
+<div class="grid">  
+<div class="card"><div class="metric-label">Total Produk</div><div class="metric" id="mProducts">0</div></div>  
+<div class="card"><div class="metric-label">Konten Direncanakan</div><div class="metric" id="mContent">0</div></div>  
+<div class="card"><div class="metric-label">Total Klik</div><div class="metric" id="mClicks">0</div></div>  
+<div class="card"><div class="metric-label">Komisi Tercatat</div><div class="metric" id="mCommission">Rp0</div></div>  
+</div>  
+<div class="two"><div class="card"><div class="card-head"><h2>Aktivitas terbaru</h2><button class="secondary" onclick="go('transactions')">Lihat transaksi</button></div><div id="recent" class="empty">Belum ada aktivitas. Tambahkan produk atau transaksi pertama.</div></div>  
+<div class="card"><h2>Mulai dari sini</h2><p class="muted small">1. Tambahkan produk yang ingin dipromosikan.<br>2. Buat ide dan naskah konten.<br>3. Catat klik, pesanan, dan komisi sesuai dashboard platform affiliate.<br>4. Evaluasi hasil di laporan.</p><button onclick="go('products')">＋ Tambah produk</button></div></div>  
+</section>  
+<section id="products" class="section">  
+<div class="card"><div class="card-head"><h2>Tambah produk affiliate</h2><span class="pill">Data lokal</span></div>  
+<form id="productForm"><div class="formrow"><label>Nama produk<input name="name" required placeholder="Contoh: Botol minum 1 liter"></label><label>Platform<select name="platform"><option>Shopee</option><option>TikTok Shop</option><option>Lazada</option><option>Tokopedia</option><option>Lainnya</option></select></label><label>Harga (Rp)<input name="price" type="number" min="0" placeholder="150000"></label><label>Link affiliate<input name="link" type="url" placeholder="https://..."></label></div><label>Catatan / keunggulan<textarea name="notes" placeholder="Fitur, manfaat, target pembeli..."></textarea></label><button>Simpan produk</button></form></div>  
+<div class="card" style="margin-top:14px"><div class="card-head"><h2>Daftar produk</h2><span id="productCount" class="pill">0 item</span></div><div class="table-wrap"><table><thead><tr><th>Produk</th><th>Platform</th><th>Harga</th><th>Link</th><th></th></tr></thead><tbody id="productsBody"></tbody></table></div></div>  
+</section>  
+<section id="content" class="section">  
+<div class="card"><div class="card-head"><h2>Rencana konten</h2><span class="pill">Kalender sederhana</span></div><form id="contentForm"><div class="formrow"><label>Judul / ide konten<input name="title" required placeholder="3 alasan produk ini berguna"></label><label>Platform<select name="platform"><option>TikTok</option><option>Instagram Reels</option><option>YouTube Shorts</option><option>Facebook</option></select></label><label>Tanggal rencana<input name="date" type="date"></label><label>Status<select name="status"><option>Ide</option><option>Draft</option><option>Siap posting</option><option>Sudah posting</option></select></label></div><label>Catatan<textarea name="notes" placeholder="Angle, CTA, atau link produk"></textarea></label><button>Simpan rencana</button></form></div>  
+<div class="card" style="margin-top:14px"><h2>Daftar konten</h2><div class="table-wrap"><table><thead><tr><th>Judul</th><th>Platform</th><th>Tanggal</th><th>Status</th><th></th></tr></thead><tbody id="contentBody"></tbody></table></div></div>  
+</section>  
+<section id="transactions" class="section">  
+<div class="card"><h2>Catat performa</h2><form id="transactionForm"><div class="formrow"><label>Produk<select name="product" id="transactionProduct"></select></label><label>Tanggal<input name="date" type="date"></label><label>Klik<input name="clicks" type="number" min="0" value="0"></label><label>Pesanan<input name="orders" type="number" min="0" value="0"></label><label>Komisi (Rp)<input name="commission" type="number" min="0" value="0"></label><label>Platform<select name="platform"><option>Shopee</option><option>TikTok Shop</option><option>Lazada</option><option>Tokopedia</option><option>Lainnya</option></select></label></div><button>Simpan transaksi</button></form></div>  
+<div class="card" style="margin-top:14px"><h2>Riwayat transaksi</h2><div class="table-wrap"><table><thead><tr><th>Tanggal</th><th>Produk</th><th>Klik</th><th>Pesanan</th><th>Komisi</th><th></th></tr></thead><tbody id="transactionsBody"></tbody></table></div></div>  
+</section>  
+<section id="agents" class="section">  
+<div class="card"><h2>Pusat kendali 30 Profil Agen</h2><p class="muted small">Pilih agent, masukkan konteks produk, lalu buat output berbasis template lokal. Output ini adalah draf awal, bukan hasil model AI eksternal.</p><div class="agent-grid" id="agentGrid"></div><div id="agentOutput" class="output">Output agent akan muncul di sini.</div><div class="actions"><button class="secondary" onclick="copyOutput()">Salin output</button><button class="secondary" onclick="downloadOutput()">Unduh .txt</button></div></div>  
+</section>  
+<section id="reports" class="section">  
+<div class="grid"><div class="card"><div class="metric-label">Klik</div><div class="metric" id="rClicks">0</div></div><div class="card"><div class="metric-label">Pesanan</div><div class="metric" id="rOrders">0</div></div><div class="card"><div class="metric-label">Konversi</div><div class="metric" id="rConversion">0%</div></div><div class="card"><div class="metric-label">Komisi</div><div class="metric" id="rCommission">Rp0</div></div></div>  
+<div class="card" style="margin-top:14px"><div class="card-head"><h2>Ringkasan</h2><button class="secondary" onclick="exportCSV()">Ekspor CSV</button></div><p id="reportText" class="muted">Belum ada data transaksi.</p><div class="bar"><span id="conversionBar" style="width:0%"></span></div><p class="small muted">Rasio pesanan terhadap klik (berdasarkan data yang kamu catat).</p></div></section>  
+<section id="settings" class="section"><div class="card"><h2>Pengaturan & cadangan data</h2><p class="muted small">Data tersimpan di localStorage browser pada perangkat ini. Hapus data browser dapat menghilangkan data, jadi ekspor cadangan secara berkala.</p><div class="actions"><button onclick="backup()">Unduh cadangan JSON</button><label style="margin:0"><input type="file" accept="application/json" id="restoreFile"></label><button class="secondary" onclick="restore()">Pulihkan JSON</button><button class="danger" onclick="clearData()">Hapus semua data</button></div><p class="small muted">Nama workspace: Affiliate Creator Studio • Versi 1.0 awal</p></div></section>  
+</main></div>  
+<nav class="mobilebar" id="mobileNav"><button class="active" data-page="dashboard">▦<br>Home</button><button data-page="office3d">🏢<br>Kantor 3D</button><button data-page="products">▣<br>Produk</button><button data-page="content">✎<br>Konten</button><button data-page="agents">✧<br>Agent</button><button data-page="reports">▤<br>Laporan</button></nav>  
+<script>
+const KEY='acs_v1';
+let state=load();
+const WORKER_URL='https://affiliate-ai-backend.mohd-ongki27.workers.dev/api/ai';
+const divisions=[
+ {name:'Clipper Command',floor:1,icon:'🎬',agents:[
+ ['Clipper Operations Manager','clipper_manager','Mengatur alur produksi klip'],['Trend & Source Researcher','clipper_research','Riset topik dan sumber'],['Highlight Finder','clipper_highlights','Menemukan bagian menarik'],['Clip Script Editor','clipper_script','Menyusun naskah klip'],['Clip Hook Specialist','clipper_hook','Membuat hook klip'],['Caption & Subtitle Editor','clipper_caption','Caption dan subtitle'],['Visual Planner','clipper_visual','Rencana visual dan B-roll'],['Audio Quality Advisor','clipper_audio','Saran kualitas audio'],['Clip SEO Specialist','clipper_seo','Judul, deskripsi, hashtag'],['Clip Performance Analyst','clipper_analytics','Evaluasi performa klip']]},
+ {name:'Affiliate Empire',floor:2,icon:'🛍️',agents:[
+ ['Affiliate Operations Manager','victoria_affiliate_manager','Koordinasi pekerjaan affiliate'],['AI Riset Produk','product','Analisis produk dan USP'],['AI Riset Audiens','audience','Analisis calon pembeli'],['AI Strategi Konten','strategy','Strategi multi-platform'],['AI Penulis Naskah','script','Naskah video affiliate'],['AI Hook dan Copywriter','hooks','Hook, caption, CTA'],['AI Video Planner','video','Storyboard video'],['AI SEO dan Hashtag','seo','SEO dan hashtag'],['AI Publishing','publishing','Kalender dan checklist'],['AI Analytics','analytics','Analisis metrik konten']]},
+ {name:'Forex Quantum',floor:3,icon:'📈',agents:[
+ ['Forex Risk & Operations Manager','forex_manager','Alur analisis dan risiko'],['Market Structure Analyst','forex_market','Struktur pasar'],['Trend Analyst','forex_trend','Analisis tren'],['Support & Resistance Analyst','forex_support','Zona support/resistance'],['Liquidity Analyst','forex_liquidity','Analisis likuiditas'],['Momentum Analyst','forex_momentum','Momentum dan candle'],['Setup Planner','forex_setup','Rencana demo entry/SL/TP'],['Position Risk Calculator','forex_risk','Perhitungan risiko'],['Trading Journal Analyst','forex_journal','Evaluasi jurnal'],['Strategy & Backtest Auditor','forex_audit','Audit strategi/backtest']]}
+];
+const allAgents=divisions.flatMap(d=>d.agents.map(a=>({...{name:a[0],key:a[1],desc:a[2]},division:d.name,floor:d.floor})));
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{products:[],contents:[],transactions:[]}}catch(e){return {products:[],contents:[],transactions:[]}}}
+function save(){localStorage.setItem(KEY,JSON.stringify(state));render()}
+function money(n){return new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(Number(n)||0)}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function go(page){document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===page));document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===page));const titles={dashboard:'Dashboard',office3d:'Kantor AI NEXUS ONE',products:'Produk Affiliate',content:'Rencana Konten',transactions:'Transaksi',agents:'30 Profil Agen',reports:'Laporan',settings:'Pengaturan'};document.getElementById('pageTitle').textContent=titles[page]||page;render()}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+for(const [id,type] of [['productForm','products'],['contentForm','contents'],['transactionForm','transactions']]){document.getElementById(id).addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target);let item={id:Date.now()};for(const [k,v] of f.entries())item[k]=(['price','clicks','orders','commission'].includes(k)?Number(v)||0:v);state[type].push(item);e.target.reset();save();alert('Data berhasil disimpan di perangkat ini.')})}
+function del(type,id){if(confirm('Hapus item ini?')){state[type]=state[type].filter(x=>x.id!==id);save()}}
+function render(){const clicks=state.transactions.reduce((a,x)=>a+(+x.clicks||0),0),orders=state.transactions.reduce((a,x)=>a+(+x.orders||0),0),comm=state.transactions.reduce((a,x)=>a+(+x.commission||0),0);mProducts.textContent=state.products.length;mContent.textContent=state.contents.length;mClicks.textContent=clicks.toLocaleString('id-ID');mCommission.textContent=money(comm);productCount.textContent=state.products.length+' item';productsBody.innerHTML=state.products.map(p=>`<tr><td><b>${esc(p.name)}</b><br><span class="muted">${esc(p.notes)}</span></td><td>${esc(p.platform)}</td><td>${money(p.price)}</td><td>${p.link?`<a href="${esc(p.link)}" target="_blank" rel="noopener">Buka</a>`:'-'}</td><td><button class="danger" onclick="del('products',${p.id})">×</button></td></tr>`).join('')||'<tr><td colspan="5" class="empty">Belum ada produk.</td></tr>';contentBody.innerHTML=state.contents.map(c=>`<tr><td>${esc(c.title)}</td><td>${esc(c.platform)}</td><td>${esc(c.date||'-')}</td><td>${esc(c.status)}</td><td><button class="danger" onclick="del('contents',${c.id})">×</button></td></tr>`).join('')||'<tr><td colspan="5" class="empty">Belum ada rencana konten.</td></tr>';transactionProduct.innerHTML=state.products.map(p=>`<option>${esc(p.name)}</option>`).join('')||'<option>Produk belum ditambahkan</option>';transactionsBody.innerHTML=state.transactions.map(t=>`<tr><td>${esc(t.date||'-')}</td><td>${esc(t.product)}</td><td>${t.clicks||0}</td><td>${t.orders||0}</td><td>${money(t.commission)}</td><td><button class="danger" onclick="del('transactions',${t.id})">×</button></td></tr>`).join('')||'<tr><td colspan="6" class="empty">Belum ada transaksi.</td></tr>';rClicks.textContent=clicks.toLocaleString('id-ID');rOrders.textContent=orders.toLocaleString('id-ID');rCommission.textContent=money(comm);const rate=clicks?orders/clicks*100:0;rConversion.textContent=rate.toFixed(1)+'%';conversionBar.style.width=Math.min(rate,100)+'%';reportText.textContent=`Tercatat ${clicks} klik, ${orders} pesanan, dan ${money(comm)} komisi. Data berasal dari input manual.`;recent.innerHTML=state.transactions.length?state.transactions.slice(-4).reverse().map(t=>`<p class="small">${esc(t.date||'Tanpa tanggal')} • ${esc(t.product)} • ${money(t.commission)}</p>`).join(''):'Belum ada aktivitas. Tambahkan produk atau transaksi pertama.'}
+function buildAgents(){agentGrid.innerHTML=divisions.map(d=>`<div style="grid-column:1/-1;margin-top:14px"><h3>${d.icon} Lantai ${d.floor} — ${d.name} (10 agen)</h3></div>`+d.agents.map((a,i)=>{const n=allAgents.findIndex(x=>x.key===a[1]);return `<div class="agent"><strong>${n+1}. ${esc(a[0])}</strong><small>${esc(a[2])}</small><label style="margin-top:9px">Konteks / tugas<textarea id="ctx${n}" placeholder="Tuliskan tugas untuk agen ini..."></textarea></label><button onclick="runAgent(${n})">Jalankan agen</button></div>`}).join('')).join('')}
+async function postWorker(payload){const r=await fetch(WORKER_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});let data;try{data=await r.json()}catch{throw new Error('Server memberikan jawaban yang tidak dapat dibaca.')}if(!r.ok||data.success===false)throw new Error(data.error||data.detail||'Permintaan ke Worker gagal.');return data}
+function extractAgentText(data){if(typeof data==='string')return data;if(data?.result!==undefined)return typeof data.result==='string'?data.result:JSON.stringify(data.result,null,2);return JSON.stringify(data,null,2)}
+async function runAgent(i){const a=allAgents[i],ctx=document.getElementById('ctx'+i),out=document.getElementById('agentOutput');if(!ctx?.value.trim())return alert('Masukkan tugas terlebih dahulu.');out.textContent='Menghubungi '+a.name+'...';try{const data=await postWorker({prompt:ctx.value.trim(),agent:a.key});out.textContent=`HASIL ${a.name}\nDivisi: ${a.division}\n\n${extractAgentText(data)}`}catch(e){out.textContent='AGEN GAGAL: '+a.name+'\n'+e.message}}
+async function runAllAgents(){const prompt=allAgentContext.value.trim(),out=allAgentOutput;if(!prompt)return alert('Tuliskan instruksi untuk Victoria terlebih dahulu.');if(out.dataset.running==='true')return;out.dataset.running='true';out.textContent='Victoria sedang mengoordinasikan Affiliate Empire. Proses dapat memerlukan waktu...';try{const data=await postWorker({mode:'office',prompt});const report=data.agents||{};let lines=[`LAPORAN VICTORIA — ${data.division||'Affiliate Empire'}`,`Berhasil: ${data.completedAgents??'-'} | Gagal: ${data.failedAgents??'-'}`,''];for(const [key,item] of Object.entries(report)){lines.push(`${item.agent||key} — ${item.success?'BERHASIL':'GAGAL'}`,item.result||item.error||'', '')}lines.push('TINJAUAN VICTORIA',data.result||'Tidak ada ringkasan.');out.textContent=lines.join('\n')}catch(e){out.textContent='KANTOR GAGAL MENJALANKAN TUGAS\n'+e.message}finally{out.dataset.running='false'}}
+function copyOutput(){navigator.clipboard?.writeText(agentOutput.textContent).then(()=>alert('Output disalin.')).catch(()=>alert('Silakan salin teks secara manual.'))}
+function downloadOutput(){const b=new Blob([agentOutput.textContent],{type:'text/plain'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='laporan-victoria.txt';a.click();URL.revokeObjectURL(a.href)}
+function backup(){const b=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='affiliate-studio-backup.json';a.click();URL.revokeObjectURL(a.href)}
+function restore(){const f=restoreFile.files[0];if(!f)return alert('Pilih file JSON dahulu.');const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!Array.isArray(d.products)||!Array.isArray(d.contents)||!Array.isArray(d.transactions))throw 0;state=d;save();alert('Cadangan dipulihkan.')}catch(e){alert('File cadangan tidak valid.')}};r.readAsText(f)}
+function clearData(){if(confirm('Yakin hapus seluruh produk, konten, dan transaksi di browser ini?')){state={products:[],contents:[],transactions:[]};save()}}
+function exportCSV(){const rows=[['tanggal','produk','platform','klik','pesanan','komisi'],...state.transactions.map(t=>[t.date,t.product,t.platform,t.clicks,t.orders,t.commission])];const csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='laporan-affiliate.csv';a.click();URL.revokeObjectURL(a.href)}
+function buildOffice(){const list=document.getElementById('officeAgentList');if(!list)return;list.innerHTML=allAgents.map((a,i)=>`<button class="office-agent-chip" onclick="selectOfficeAgent(${i+1})"><span>${divisions[a.floor-1].icon}</span>${esc(a.name)}</button>`).join('')}
+function selectOfficeAgent(n){const a=allAgents[Math.max(0,Math.min(29,n-1))];if(!a)return;officeSelectedName.textContent=a.name;officeSelectedStatus.textContent=a.division+' • Lantai '+a.floor;document.querySelectorAll('.office-agent-chip').forEach((b,i)=>b.classList.toggle('selected',i===n-1));window.selectedAgentIndex=n-1}
+function officeSetMode(m){officeClock.textContent=m==='meeting'?'● SIMULASI RAPAT':'● SIMULASI KERJA'}
+function officeResetView(){if(window.resetOfficeCamera)window.resetOfficeCamera()}
+function officeSendSelectedToAgents(){const i=window.selectedAgentIndex||0;go('agents');setTimeout(()=>{const el=document.getElementById('ctx'+i);if(el)el.focus()},50)}
+window.selectOfficeAgent=selectOfficeAgent;window.officeSetMode=officeSetMode;window.officeResetView=officeResetView;window.officeSendSelectedToAgents=officeSendSelectedToAgents;
+buildAgents();buildOffice();render();
+</script>
+
+<script type="module">  
+import * as THREE from 'https://esm.sh/three@0.161.0';  
+import { OrbitControls } from 'https://esm.sh/three@0.161.0/examples/jsm/controls/OrbitControls.js';  
+const canvas=document.getElementById('officeCanvas');  
+const world=document.getElementById('officeWorld');  
+if(canvas && world){  
+ const scene=new THREE.Scene(); scene.background=new THREE.Color(0xb9c7d4);  
+ const camera=new THREE.PerspectiveCamera(34,1,.1,100); camera.position.set(15,17,19);  
+ let renderer; try { renderer=new THREE.WebGLRenderer({canvas,antialias:true}); } catch(err) { world.innerHTML='<div style="height:100%;display:grid;place-items:center;padding:24px;text-align:center;color:#17283c;font-weight:700">Mesin 3D tidak dapat dijalankan di browser ini. Coba Chrome terbaru dan aktifkan akselerasi grafis.</div>'; throw err; } renderer.setPixelRatio(Math.min(devicePixelRatio,2)); renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap; renderer.outputColorSpace=THREE.SRGBColorSpace;  
+ const controls=new OrbitControls(camera,renderer.domElement); controls.target.set(0,0,0); controls.enableDamping=true; controls.maxPolarAngle=Math.PI*.47; controls.minDistance=10; controls.maxDistance=29;  
+ scene.add(new THREE.HemisphereLight(0xffffff,0x657080,2.1)); const sun=new THREE.DirectionalLight(0xffffff,2.3); sun.position.set(-8,15,10); sun.castShadow=true; sun.shadow.mapSize.set(2048,2048); scene.add(sun);  
+ const mat=(color,rough=.82)=>new THREE.MeshStandardMaterial({color,roughness:rough});  
+ const floor=new THREE.Mesh(new THREE.BoxGeometry(20,.35,15),mat(0xe7dfce)); floor.position.y=-.2; floor.receiveShadow=true; scene.add(floor);  
+ const wallMat=mat(0xd3d9df); const wallBack=new THREE.Mesh(new THREE.BoxGeometry(20,4,.25),wallMat); wallBack.position.set(0,1.8,-7.5); wallBack.castShadow=true; scene.add(wallBack);  
+ const wallLeft=new THREE.Mesh(new THREE.BoxGeometry(.25,4,15),wallMat); wallLeft.position.set(-10,1.8,0); wallLeft.castShadow=true; scene.add(wallLeft);  
+ // windows and office accents  
+ for(let i=0;i<4;i++){let win=new THREE.Mesh(new THREE.BoxGeometry(2.7,1.35,.08),mat(0x8fc4d8,.25));win.position.set(-7.5+i*4.7,2.1,-7.32);scene.add(win);}  
+ const wood=mat(0x9b6847), dark=mat(0x354354), screenMat=mat(0x263e58,.3), chairMat=mat(0x56677a);  
+ function box(parent,w,h,d,material,x,y,z){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m;}  
+ function makeDesk(x,z){const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);box(g,2,.16,1.1,wood,0,1.05,0);for(const dx of [-.82,.82])for(const dz of [-.4,.4])box(g,.12,1,.12,dark,dx,.5,dz);box(g,.78,.52,.08,dark,0,1.42,-.22);box(g,.68,.4,.025,screenMat,0,1.44,-.17);box(g,.16,.08,.15,dark,0,1.12,-.12);const chair=new THREE.Group();chair.position.set(0,0,.95);g.add(chair);box(chair,.65,.14,.62,chairMat,0,.58,0);box(chair,.62,.75,.14,chairMat,0,.98,.25);box(chair,.12,.55,.12,dark,0,.25,0);return g;}  
+ // central meeting area  
+ const meeting=new THREE.Mesh(new THREE.CylinderGeometry(2.0,2.0,.22,12),wood);meeting.position.set(0,.55,-.3);meeting.castShadow=true;scene.add(meeting);  
+ const meetingLeg=new THREE.Mesh(new THREE.CylinderGeometry(.24,.32,.55,8),dark);meetingLeg.position.set(0,.2,-.3);scene.add(meetingLeg);  
+ for(let i=0;i<6;i++){const a=i*Math.PI/3;const c=new THREE.Mesh(new THREE.BoxGeometry(.72,.14,.72),chairMat);c.position.set(Math.cos(a)*2.25,.45,-.3+Math.sin(a)*2.25);c.rotation.y=-a;c.castShadow=true;scene.add(c);}  
+ // reception and lounge  
+ box(scene,2.7,.9,.8,mat(0x667d91),-7,.45,5.4);box(scene,2.2,.22,1.4,mat(0x8c9ba6),6,.25,5.2);  
+ const agentsData=[['Manager Agent','Mengatur prioritas dan alur kerja'],['Product Research Agent','Menganalisis produk dan nilai jual'],['Audience Research Agent','Merumuskan target pembeli'],['Content Strategist Agent','Membuat pilar dan strategi konten'],['Script Writer Agent','Menulis naskah video pendek'],['Hook & Copywriter Agent','Membuat hook, caption, dan CTA'],['Video Planner Agent','Menyusun urutan visual video'],['SEO & Hashtag Agent','Menyarankan kata kunci dan hashtag'],['Publishing Agent','Menyusun checklist publikasi'],['Analytics Agent','Mengevaluasi metrik performa']];  
+ const positions=[[-7,-4],[-3.7,-4],[3.7,-4],[7,-4],[-7,2.8],[-3.7,3.3],[3.7,3.3],[7,2.8],[-7,5.7],[7,5.7]];  
+ const avatarColors=[0x4b82b8,0xd18b9a,0x6e9b83,0xb48a60,0x8d83ba,0x4f9aaf,0xb18a73,0x7290a8,0xc18caa,0x8b9b67];  
+ const agentGroups=[]; const clickable=[];  
+ function labelSprite(text){const c=document.createElement('canvas');c.width=512;c.height=128;const ctx=c.getContext('2d');ctx.fillStyle='rgba(25,39,56,.88)';ctx.beginPath();ctx.roundRect(8,8,496,112,18);ctx.fill();ctx.strokeStyle='#a9c6dc';ctx.lineWidth=5;ctx.stroke();ctx.fillStyle='#fff';ctx.font='bold 42px system-ui';ctx.textAlign='center';ctx.fillText(text,256,78);const tex=new THREE.CanvasTexture(c);const s=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true}));s.scale.set(2.3,.58,1);s.position.y=2.8;return s;}  
+ function makeAgent(i){const g=new THREE.Group();const [x,z]=positions[i];g.position.set(x,0,z);scene.add(g);  
+  const body=new THREE.Mesh(new THREE.CapsuleGeometry(.28,.62,4,8),mat(avatarColors[i]));body.position.y=1.05;body.castShadow=true;g.add(body);  
+  const head=new THREE.Mesh(new THREE.SphereGeometry(.27,12,10),mat(0xe7b995));head.position.y=1.68;head.castShadow=true;g.add(head);  
+  const hair=new THREE.Mesh(new THREE.SphereGeometry(.275,10,7,0,Math.PI*2,0,Math.PI*.55),mat(0x46362e));hair.position.y=1.78;g.add(hair);  
+  for(const side of [-1,1]){const arm=new THREE.Mesh(new THREE.CapsuleGeometry(.09,.42,3,6),mat(avatarColors[i]));arm.position.set(side*.34,1.15,.02);arm.rotation.z=side*.25;g.add(arm);const leg=new THREE.Mesh(new THREE.CapsuleGeometry(.1,.42,3,6),dark);leg.position.set(side*.13,.38,0);g.add(leg);}  
+  const desk=makeDesk(x,z+.5);g.add(labelSprite(['Victoria',...agentsData.slice(1).map(a=>a[0].replace(' Agent',''))][i]));g.userData={index:i,name:agentsData[i][0],status:'Bekerja di meja'};agentGroups.push(g);clickable.push(body,head);return g;}  
+ agentsData.forEach((_,i)=>makeAgent(i));  
+ // wall logo sign  
+ const sign=box(scene,6,.08,.35,mat(0x314d68),0,3.6,-7.2);sign.rotation.z=0;  
+ let selected=0,mode='work',meetingTargets=[];  
+ const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();  
+ function select(i){selected=i;const d=agentsData[i];document.getElementById('officeSelectedName').textContent=(i===0?'Victoria • ':'')+d[0];document.getElementById('officeSelectedStatus').textContent=agentGroups[i].userData.status;document.querySelectorAll('.office-agent-chip').forEach((b,j)=>b.classList.toggle('selected',j===i));}  
+ function onPick(e){const r=canvas.getBoundingClientRect();pointer.x=((e.clientX-r.left)/r.width)*2-1;pointer.y=-((e.clientY-r.top)/r.height)*2+1;raycaster.setFromCamera(pointer,camera);const hits=raycaster.intersectObjects(clickable,false);if(hits.length){const idx=clickable.indexOf(hits[0].object);select(Math.floor(idx/2));}}  
+ canvas.addEventListener('pointerdown',onPick);  
+ window.selectOfficeAgent=(n)=>{select(Math.max(0,Math.min(9,n-1)));};  
+ window.officeSetMode=(m)=>{mode=m;meetingTargets=[];agentGroups.forEach((g,i)=>{if(m==='meeting'){const a=i/10*Math.PI*2;meetingTargets[i]=new THREE.Vector3(Math.cos(a)*3.0,0,-.3+Math.sin(a)*3.0);g.userData.status='Bergerak ke ruang rapat';}else{meetingTargets[i]=new THREE.Vector3(positions[i][0],0,positions[i][1]);g.userData.status='Bekerja di meja';}});select(selected);document.getElementById('officeClock').textContent=m==='meeting'?'● TEAM MEETING':'● WORK MODE';};  
+ window.officeResetView=()=>{camera.position.set(15,17,19);controls.target.set(0,0,0);controls.update();};  
+ window.officeSendSelectedToAgents=()=>{document.getElementById('ctx'+selected).value=document.getElementById('allAgentContext').value;go('agents');};  
+ function resize(){const w=world.clientWidth,h=world.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}new ResizeObserver(resize).observe(world);resize();  
+ document.getElementById('officeClock').textContent='● SIMULASI 3D AKTIF';  
+ const clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);const t=clock.getElapsedTime();agentGroups.forEach((g,i)=>{g.position.y=.025*Math.sin(t*2+i);if(meetingTargets[i]){const v=meetingTargets[i].clone().sub(g.position);if(v.length()>.12){g.position.add(v.normalize()*.025);g.rotation.y=Math.atan2(v.x,v.z);}}else{g.rotation.y=.06*Math.sin(t+i);}});controls.update();renderer.render(scene,camera);}animate();select(0);  
+}  
+</script>  </body></html>  
