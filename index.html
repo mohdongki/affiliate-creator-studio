@@ -115,9 +115,16 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
 <label>Ide atau topik cerita<textarea id="storyPrompt" rows="4" placeholder="Contoh: Fakta unik tentang kota yang pernah hilang dari peta. Buat cerita 45 detik, informatif, dan jangan mengarang fakta."></textarea></label>
 <div class="actions"><button type="button" onclick="runStoryDivision()">▶ Jalankan 10 Agen Cerita</button><button type="button" class="secondary" onclick="checkVictoriaStatus()">Periksa koneksi AI</button></div>
 <div id="storyAgentStatus" class="output">Belum ada produksi cerita.</div>
+<div class="actions story-copy-actions">
+<button type="button" class="secondary" onclick="copyStoryField('storyAgentStatus','Laporan 10 agen')">Salin laporan 10 agen</button>
+<button type="button" class="secondary" onclick="copyAllStoryResults()">Salin semua hasil produksi</button>
+</div>
 <div class="story-divider"></div><h3>1. Naskah narasi</h3>
 <p class="muted small">Periksa dan koreksi naskah sebelum membuat suara. Naskah dari agen Script Writer akan dimasukkan otomatis.</p>
 <label>Naskah voice-over<textarea id="storyNarration" rows="8" placeholder="Naskah cerita yang sudah diperiksa akan muncul di sini."></textarea></label>
+<div class="actions">
+<button type="button" class="secondary" onclick="copyStoryField('storyNarration','Naskah voice-over')">Salin naskah</button>
+</div>
 <div class="actions"><label class="story-consent"><input type="checkbox" id="storyVoiceConsent"> Saya memahami layanan TTS/STT pihak ketiga dapat dikenakan biaya.</label><button type="button" onclick="runStoryVoice()">Buat suara Indonesia + subtitle bertiming</button></div>
 <div id="storyVoiceStatus" class="output">Audio dan subtitle belum dibuat.</div>
 <audio id="storyAudio" controls style="width:100%;display:none;margin-top:10px"></audio>
@@ -125,6 +132,9 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
 <div class="story-divider"></div><h3>2. Buat klip video vertikal</h3>
 <p class="muted small">Model video menghasilkan satu klip MP4 9:16 berdurasi 5–15 detik dengan audio bawaan. Klip ini belum otomatis digabungkan dengan file narasi TTS terpisah atau subtitle ASS.</p>
 <label>Prompt visual video<textarea id="storyVideoPrompt" rows="4" placeholder="Deskripsikan adegan, karakter, gerak kamera, suasana, dan gaya visual."></textarea></label>
+<div class="actions">
+<button type="button" class="secondary" onclick="copyStoryField('storyVideoPrompt','Prompt visual')">Salin prompt visual</button>
+</div>
 <div class="formrow"><label>Durasi klip<select id="storyVideoDuration"><option value="5">5 detik</option><option value="10">10 detik</option><option value="15">15 detik</option></select></label><label>Resolusi<select id="storyVideoResolution"><option value="480p">480p</option><option value="720p">720p</option></select></label></div>
 <p id="storyVideoEstimate" class="small muted">Perkiraan biaya video akan ditampilkan di sini.</p>
 <label class="story-consent"><input type="checkbox" id="storyVideoConsent"> Saya menyetujui estimasi biaya video yang ditampilkan.</label>
@@ -715,6 +725,55 @@ async function storyPost(path,payload){
  const data=await response.json().catch(()=>({}));
  if(!response.ok)throw new Error(data.error||data.detail||("HTTP "+response.status));return data;
 }
+async function writeStoryClipboard(text,label){
+ const value=String(text||"").trim();
+ if(!value){alert("Belum ada "+label.toLowerCase()+" untuk disalin.");return;}
+ try{
+  if(navigator.clipboard&&window.isSecureContext){
+   await navigator.clipboard.writeText(value);
+  }else{
+   throw new Error("Clipboard API tidak tersedia pada halaman ini.");
+  }
+  alert(label+" berhasil disalin. Silakan tempel dengan Ctrl + V.");
+ }catch(error){
+  const fallback=document.createElement("textarea");
+  fallback.value=value;
+  fallback.setAttribute("readonly","");
+  fallback.style.position="fixed";
+  fallback.style.left="-9999px";
+  fallback.style.top="0";
+  document.body.appendChild(fallback);
+  fallback.focus();
+  fallback.select();
+  let copied=false;
+  try{copied=document.execCommand("copy");}catch(_){}
+  fallback.remove();
+  if(copied) alert(label+" berhasil disalin. Silakan tempel dengan Ctrl + V.");
+  else alert("Browser tidak mengizinkan penyalinan otomatis. Silakan pilih teks hasil lalu tekan Ctrl + C.");
+ }
+}
+function copyStoryField(id,label){
+ const el=document.getElementById(id);
+ if(!el){alert("Bagian "+label+" tidak ditemukan.");return;}
+ const value=("value" in el&&typeof el.value==="string")?el.value:el.innerText||el.textContent||"";
+ return writeStoryClipboard(value,label);
+}
+function copyAllStoryResults(){
+ const sections=[
+  ["IDE / BRIEF",document.getElementById("storyPrompt")?.value],
+  ["LAPORAN 10 AGEN DAN TINJAUAN VICTORIA",document.getElementById("storyAgentStatus")?.innerText],
+  ["NASKAH VOICE-OVER",document.getElementById("storyNarration")?.value],
+  ["PROMPT VISUAL VIDEO",document.getElementById("storyVideoPrompt")?.value],
+  ["STATUS AUDIO DAN SUBTITLE",document.getElementById("storyVoiceStatus")?.innerText],
+  ["STATUS VIDEO",document.getElementById("storyVideoStatus")?.innerText]
+ ];
+ const content=sections
+  .filter(([,value])=>String(value||"").trim())
+  .map(([title,value])=>"===== "+title+" =====\n"+String(value).trim())
+  .join("\n\n");
+ return writeStoryClipboard(content,"Semua hasil produksi");
+}
+
 async function runStoryDivision(){
  const prompt=document.getElementById("storyPrompt").value.trim();
  if(!prompt){alert("Masukkan ide cerita terlebih dahulu.");return;}
