@@ -72,3 +72,6 @@ This commit refreshes the Cloudflare Pages Preview deployment after updating the
 ## Refresh Pages Preview for secret-bearing Worker deployment
 
 The Pages Preview must be redeployed after changing `VICTORIA_WORKER_BASE_URL` to the exact Workers Preview deployment URL that Wrangler returned after `preview secret put`. Do not change Production.
+## Pages Preview targets Worker Preview V3
+
+The Cloudflare Pages Preview variable `VICTORIA_WORKER_BASE_URL` must point to the branch Preview URL `https://integrasi-cerita-pendek-v3-affiliate-ai-backend.mohd-ongki27.workers.dev`. Redeploy Pages Preview after changing this variable. Keep Production unchanged.
