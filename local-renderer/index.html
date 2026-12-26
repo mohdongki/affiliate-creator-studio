@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Victoria Local Video Renderer</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--card:#121d31;--line:#2d405e;--muted:#a9b8ce;--text:#edf4ff;--accent:#82adff}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#0b1220,#101d31);color:var(--text);font:15px/1.5 system-ui,Segoe UI,Arial,sans-serif;padding:24px}
+main{max-width:780px;margin:0 auto}.head{margin:12px 0 22px}.eyebrow{color:#91b8ff;text-transform:uppercase;letter-spacing:.12em;font-size:12px;font-weight:700}h1{margin:5px 0;font-size:clamp(24px,5vw,34px)}p{color:var(--muted)}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}
+label{display:block;font-weight:650;margin:15px 0 7px}.hint{font-size:13px;color:var(--muted);font-weight:400}input[type=file]{display:block;width:100%;margin-top:8px;padding:11px;border:1px solid var(--line);border-radius:10px;background:#0d1728;color:var(--text)}
+button{border:0;border-radius:11px;background:var(--accent);color:#081427;font-weight:750;font-size:15px;padding:13px 18px;cursor:pointer;margin-top:16px}button:disabled{opacity:.5;cursor:wait}.note{border-left:3px solid #e4bd67;padding:10px 13px;background:#332a18;color:#f8e4b6;border-radius:8px;font-size:13px}.status{white-space:pre-wrap;background:#0b1526;border:1px solid var(--line);border-radius:10px;padding:13px;margin-top:16px;min-height:50px}.success{color:#8de2b1}.download{display:none;margin-top:15px;padding:14px;border:1px solid #4d936e;background:#10291f;border-radius:10px}.download a{color:#9be7bb;font-weight:700}.small{font-size:12px;color:var(--muted)}footer{margin:25px 0;color:#8798b1;font-size:12px}
+</style>
+</head>
+<body>
+<main>
+  <header class="head">
+    <div class="eyebrow">Affiliate Creator Studio · Windows Local</div>
+    <h1>Victoria Video Renderer</h1>
+    <p>Gabungkan klip MP4, narasi Indonesia, subtitle, dan musik opsional menjadi satu video final 9:16.</p>
+  </header>
+  <section class="card">
+    <div class="note">File diproses di komputer ini. Server hanya menerima koneksi localhost dan tidak meminta API key atau token AI.</div>
+    <form id="renderForm">
+      <label>1. Klip MP4 <span class="hint">(pilih 3 klip berurutan; maksimal 6 file)</span></label>
+      <input id="clips" name="clips" type="file" accept="video/mp4,.mp4" multiple required>
+      <label>2. Audio narasi <span class="hint">(MP3/WAV/M4A)</span></label>
+      <input id="voice" name="voice" type="file" accept="audio/mpeg,audio/wav,audio/mp4,.mp3,.wav,.m4a,.aac" required>
+      <label>3. Subtitle <span class="hint">(ASS atau SRT; opsional)</span></label>
+      <input id="captions" name="captions" type="file" accept=".ass,.srt,text/plain">
+      <label>4. Musik latar <span class="hint">(MP3/WAV/M4A; opsional, otomatis 14% volume dan di-loop bila lebih pendek)</span></label>
+      <input id="music" name="music" type="file" accept="audio/mpeg,audio/wav,audio/mp4,.mp3,.wav,.m4a,.aac">
+      <button id="renderButton" type="submit">Render MP4 Final 9:16</button>
+    </form>
+    <div id="status" class="status">Pilih klip, audio narasi, dan subtitle. Setelah itu tekan Render MP4 Final.</div>
+    <div id="downloadBox" class="download">
+      <div class="success"><strong>Video final berhasil dibuat.</strong></div>
+      <p><a id="downloadLink" href="#">Unduh video MP4 final</a></p>
+      <div class="small">Format H.264 + AAC · 720 × 1280 · MP4 siap diperiksa sebelum diunggah.</div>
+    </div>
+  </section>
+  <section class="card">
+    <h2>Urutan file yang disarankan</h2>
+    <p>Bagian 1 (hook) → Bagian 2 (penjelasan dua jantung branchial) → Bagian 3 (jantung sistemik dan penutup).</p>
+    <p>Narasi dan subtitle diambil dari hasil tombol Buat suara Indonesia + subtitle bertiming pada dashboard Story Studio.</p>
+  </section>
+  <footer>Renderer berjalan di 127.0.0.1. Jangan ubah alamat host agar tidak terbuka ke jaringan publik. Hasil render sementara disimpan di folder temporer Windows selama server berjalan.</footer>
+</main>
+<script>
+const form=document.getElementById("renderForm");
+const statusBox=document.getElementById("status");
+const button=document.getElementById("renderButton");
+const downloadBox=document.getElementById("downloadBox");
+const downloadLink=document.getElementById("downloadLink");
+form.addEventListener("submit",async event=>{
+  event.preventDefault();
+  const clips=[...document.getElementById("clips").files];
+  const voice=document.getElementById("voice").files[0];
+  const captions=document.getElementById("captions").files[0];
+  const music=document.getElementById("music").files[0];
+  if(clips.length<1||clips.length>6){alert("Pilih 1 sampai 6 klip MP4.");return;}
+  if(!voice){alert("Pilih file audio narasi.");return;}
+  const payload=new FormData();
+  clips.forEach(file=>payload.append("clips",file,file.name));
+  payload.append("voice",voice,voice.name);
+  if(captions)payload.append("captions",captions,captions.name);
+  if(music)payload.append("music",music,music.name);
+  button.disabled=true;downloadBox.style.display="none";
+  statusBox.textContent="Mengunggah file ke renderer lokal dan menyiapkan FFmpeg... Jangan tutup tab ini.";
+  try{
+    const response=await fetch("/render",{method:"POST",body:payload});
+    const data=await response.json().catch(()=>({}));
+    if(!response.ok||!data.success)throw new Error(data.error||("HTTP "+response.status));
+    statusBox.textContent="Render selesai.\nJumlah klip: "+data.clips+"\nDurasi video: "+Number(data.duration||0).toFixed(1)+" detik\nUkuran: "+data.width+" × "+data.height+"\nAudio: narasi"+(data.music?" + musik latar":"")+"\nSubtitle: "+(data.subtitles?"dibakar ke video":"tidak digunakan");
+    downloadLink.href=data.download_url;downloadBox.style.display="block";
+  }catch(error){
+    statusBox.textContent="RENDER GAGAL\n"+error.message+"\nPeriksa format video, audio, subtitle, atau coba ulang.";
+  }finally{button.disabled=false;}
+});
+</script>
+</body>
+</html>
