@@ -771,11 +771,27 @@ async function runStoryVideo(){
  }catch(error){out.textContent="PEMBUATAN VIDEO GAGAL: "+error.message;}
 }
 async function checkVictoriaStatus(){
- const out=document.getElementById("storyAgentStatus");out.textContent="Memeriksa koneksi Worker...";
+ const out=document.getElementById("storyAgentStatus");out.textContent="Memeriksa koneksi Worker dan kecocokan token...";
  try{
   const response=await fetch("/api/status",{cache:"no-store"}),data=await response.json();
-  if(!response.ok)throw new Error(data.error||("HTTP "+response.status));
-  out.textContent="Worker: "+(data.serviceReady?"SIAP":"BELUM SIAP")+"\nProfil agen: "+data.totalAgents+"\nDivisi: "+(data.supportedModes||[]).join(", ")+"\nPemeriksaan: "+JSON.stringify(data.readiness||{});
+  const d=data.diagnostics||{};
+  const diagnosticLines=d.pagesTokenFingerprint?[
+   "Pages token fingerprint: "+d.pagesTokenFingerprint,
+   "Worker token fingerprint: "+(d.workerTokenFingerprint||"TIDAK TERSEDIA"),
+   "Fingerprint cocok: "+(d.fingerprintsMatch?"YA":"TIDAK"),
+   "Pages secret terbaca: "+(d.pagesTokenConfigured?"YA":"TIDAK"),
+   "Worker secret terbaca: "+(d.workerTokenConfigured?"YA":"TIDAK")
+  ]:[];
+  if(!response.ok){
+   out.textContent="KONEKSI WORKER BELUM BERHASIL: "+(data.error||("HTTP "+response.status))+
+    (diagnosticLines.length?"\n\nDIAGNOSTIK AUTENTIKASI\n"+diagnosticLines.join("\n"):"");
+   return;
+  }
+  out.textContent="Worker: "+(data.serviceReady?"SIAP":"BELUM SIAP")+
+   "\nAutentikasi Pages → Worker: "+(data.authenticated?"BERHASIL":"GAGAL")+
+   "\nProfil agen: "+data.totalAgents+"\nDivisi: "+(data.supportedModes||[]).join(", ")+
+   "\nPemeriksaan: "+JSON.stringify(data.readiness||{})+
+   (diagnosticLines.length?"\n\nDIAGNOSTIK AUTENTIKASI\n"+diagnosticLines.join("\n"):"");
  }catch(error){out.textContent="KONEKSI WORKER BELUM BERHASIL: "+error.message;}
 }
 document.getElementById("storyVideoDuration").addEventListener("change",updateStoryVideoEstimate);
