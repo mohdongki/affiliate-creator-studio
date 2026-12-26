@@ -25,17 +25,19 @@ Story Studio menghasilkan paket ide/naskah/storyboard. Endpoint suara membuat na
 
 Repository harus dideploy sebagai Cloudflare Pages project dengan Functions folder aktif. Branch `integrasi-cerita-pendek` menggunakan Preview deployment; branch `main` tetap production.
 
-Di **Pages → Settings → Variables and Secrets**, tambahkan secret bernama:
+Di **Pages → Settings → Variables and Secrets**, pada environment Preview tambahkan secret bernama:
 
 `VICTORIA_API_TOKEN`
 
 Gunakan nilai acak rahasia yang sama dengan secret pada Worker. Tambahkan pada environment Preview terlebih dahulu. Tambahkan ke Production setelah perubahan disetujui untuk dirilis. Jangan letakkan token di HTML, GitHub, atau chat.
 
-### 2. Cloudflare Worker
+### 2. Cloudflare Worker Preview
 
-Deploy isi folder `worker/` sebagai Worker bernama `affiliate-ai-backend` (atau sesuaikan nama target yang benar). Pastikan binding **Workers AI** memiliki nama `AI`. Atur secret Worker `VICTORIA_API_TOKEN` dengan nilai yang sama seperti Pages. Jangan commit nilai secret.
+Hubungkan Worker yang sudah ada melalui **Workers & Pages → affiliate-ai-backend → Settings → Builds → Connect**. Pilih repository ini, production branch `main`, root directory `worker`, dan aktifkan Preview builds. Cloudflare akan memakai Worker Preview untuk branch non-`main`; jangan mengubah produksi saat pengujian.
 
-Worker harus dideploy terpisah dari Cloudflare Pages; perubahan di folder `worker/` pada GitHub tidak otomatis memperbarui Worker kecuali Worker Git deployment memang dikonfigurasi untuk folder tersebut.
+Pada Worker Preview, pastikan binding **Workers AI** bernama `AI` dan set secret `VICTORIA_API_TOKEN`. Ambil Preview URL dari tab Previews.
+
+Pada Cloudflare Pages environment Preview, set secret `VICTORIA_API_TOKEN` dengan nilai yang sama dan variable `VICTORIA_WORKER_BASE_URL` dengan URL Worker Preview tanpa path. Pages Functions meneruskan token dari server-side. Jangan commit token. Langkah rinci ada di `worker/DEPLOY.md`.
 
 ### 3. Uji
 
