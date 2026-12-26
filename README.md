@@ -66,3 +66,6 @@ This branch exists to create a new Cloudflare Worker Preview after the Previews 
 ## Refresh Pages Preview for Worker V2
 
 Cloudflare Pages Preview must be redeployed after changing `VICTORIA_WORKER_BASE_URL` so Pages Functions use the new isolated Worker Preview URL. Keep Production settings and `main` unchanged.
+## Reload Pages Preview secrets
+
+This commit refreshes the Cloudflare Pages Preview deployment after updating the Preview `VICTORIA_API_TOKEN` secret. The Production environment and `main` branch remain unchanged.
