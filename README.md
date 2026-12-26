@@ -69,3 +69,6 @@ Cloudflare Pages Preview must be redeployed after changing `VICTORIA_WORKER_BASE
 ## Reload Pages Preview secrets
 
 This commit refreshes the Cloudflare Pages Preview deployment after updating the Preview `VICTORIA_API_TOKEN` secret. The Production environment and `main` branch remain unchanged.
+## Refresh Pages Preview for secret-bearing Worker deployment
+
+The Pages Preview must be redeployed after changing `VICTORIA_WORKER_BASE_URL` to the exact Workers Preview deployment URL that Wrangler returned after `preview secret put`. Do not change Production.
