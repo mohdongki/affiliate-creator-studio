@@ -4,6 +4,15 @@
   "main": "src/index.js",
   "compatibility_date": "2026-12-26",
   "workers_dev": true,
-  "ai": { "binding": "AI" },
-  "observability": { "enabled": true }
+  "ai": {
+    "binding": "AI"
+  },
+  "observability": {
+    "enabled": true
+  },
+  "previews": {
+    "ai": {
+      "binding": "AI"
+    }
+  }
 }
