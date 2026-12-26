@@ -40,3 +40,6 @@ A fresh Worker Preview deployment is required after updating the Wrangler Previe
 ## Fresh Preview created from Base secrets
 
 This branch is intentionally new. Cloudflare copies the Worker Previews Base secrets when this Preview is first created. Do not point Pages to an older Worker Preview deployment. After the first successful Worker Preview build, use that Preview's exact workers.dev URL in the Pages Preview variable `VICTORIA_WORKER_BASE_URL`.
+## Preview V4 created after latest Preview Base secret update
+
+This branch is a newly created Worker Preview after updating the Worker Previews Base secret `VICTORIA_API_TOKEN`. Cloudflare must create this Preview after the Base secret update so the new Preview inherits that secret. Use the branch Preview URL from the Worker build log in Pages Preview `VICTORIA_WORKER_BASE_URL`. Keep Production and `main` unchanged.
