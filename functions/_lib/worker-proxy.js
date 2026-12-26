@@ -1,12 +1,10 @@
-const DEFAULT_WORKER_BASE="https://affiliate-ai-backend.mohd-ongki27.workers.dev";
-
 export async function proxyToVictoria(context,workerPath){
  const {request,env}=context,isGet=request.method==="GET";
  if(!isGet&&request.method!=="POST")return Response.json({success:false,error:"Method not allowed."},{status:405});
  const token=typeof env.VICTORIA_API_TOKEN==="string"?env.VICTORIA_API_TOKEN.trim():"";
  if(!token)return Response.json({success:false,error:"Secret VICTORIA_API_TOKEN belum diatur pada Cloudflare Pages Preview."},{status:503});
- const configuredBase=typeof env.VICTORIA_WORKER_BASE_URL==="string"?env.VICTORIA_WORKER_BASE_URL.trim():"";
- const base=configuredBase||DEFAULT_WORKER_BASE;
+ const base=typeof env.VICTORIA_WORKER_BASE_URL==="string"?env.VICTORIA_WORKER_BASE_URL.trim():"";
+ if(!base)return Response.json({success:false,error:"Variable VICTORIA_WORKER_BASE_URL belum diatur pada Cloudflare Pages Preview."},{status:503});
  let target;
  try{
   const parsed=new URL(base);
