@@ -8,9 +8,9 @@ Dashboard mobile-first untuk Affiliate dan Story Studio. Data produk, konten, se
 - **Story Studio** — 10 profil kerja untuk ide, konsep, naskah, kontinuitas, hook, storyboard, visual prompt, narasi, dan publikasi.
 - **Clipper Command** dan **Forex Quantum** — dipertahankan dari backend yang ada.
 
-Story Studio menghasilkan paket ide/naskah/storyboard. Endpoint suara membuat narasi bahasa Indonesia dan file subtitle ASS bertiming. Endpoint video menggunakan model Grok Imagine Video untuk menghasilkan **satu klip MP4 vertikal 9:16 berdurasi 5, 10, atau 15 detik**.
+Story Studio menghasilkan paket ide/naskah/storyboard dari 10 agen. Endpoint suara membuat narasi bahasa Indonesia dan file subtitle ASS bertiming. Endpoint video menghasilkan klip MP4 vertikal 9:16 berdurasi 5–15 detik. Dashboard menyediakan batch 3 × 15 detik untuk produksi 45 detik (dengan persetujuan biaya terpisah). Folder `local-renderer/` menyediakan renderer Windows berbasis FFmpeg untuk menggabungkan klip, narasi, subtitle, dan musik opsional menjadi satu MP4 final.
 
-> Satu klip MP4 bukan hasil akhir komposit. Penggabungan beberapa klip, narasi TTS terpisah, musik, dan subtitle menjadi satu video panjang masih memerlukan tahap render/muxing. Dashboard tidak menyatakan tahap itu selesai.
+> Batch video menghasilkan tiga file MP4 terpisah. File final baru ada setelah file tersebut diunduh dan dirender melalui aplikasi lokal di Windows; dashboard tidak mengklaim satu MP4 final telah selesai sebelum proses itu berhasil.
 
 ## Arsitektur
 
@@ -78,3 +78,13 @@ The Cloudflare Pages Preview variable `VICTORIA_WORKER_BASE_URL` must point to t
 ## Refresh Pages Preview to use verified Worker V4
 
 Cloudflare Pages Preview is configured to use the verified Worker Preview V4 URL. Redeploy this branch so Pages Functions load the updated `VICTORIA_WORKER_BASE_URL`. Keep Production unchanged.
+
+## Produksi video 45 detik
+
+1. Jalankan 10 agen Story Studio dan tinjau hasilnya.
+2. Periksa naskah, lalu buat audio narasi dan subtitle ASS bertiming. Unduh file audio MP3 dan subtitle.
+3. Pada bagian produksi video, pilih 480p atau 720p. Batch video membuat tiga klip 15 detik; setujui estimasi biaya di dashboard sebelum memulai. Harga yang tampil adalah estimasi model/provider dan dapat berubah.
+4. Unduh ketiga klip MP4. Ekstrak repository, buka `local-renderer`, lalu jalankan `START-RENDERER.bat` pada Windows.
+5. Buka `http://127.0.0.1:8765`, unggah klip dalam urutan 1–3, audio narasi, subtitle, dan musik opsional. Klik Render MP4 Final dan periksa hasil sebelum publikasi.
+
+Renderer berjalan di localhost dan tidak menggunakan token Cloudflare. Ia menggunakan FFmpeg lokal; dependensi binary diunduh saat instalasi pertama. Lihat `local-renderer/README.md` untuk batas file dan detail proses.
