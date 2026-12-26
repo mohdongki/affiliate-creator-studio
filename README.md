@@ -75,3 +75,6 @@ The Pages Preview must be redeployed after changing `VICTORIA_WORKER_BASE_URL` t
 ## Pages Preview targets Worker Preview V3
 
 The Cloudflare Pages Preview variable `VICTORIA_WORKER_BASE_URL` must point to the branch Preview URL `https://integrasi-cerita-pendek-v3-affiliate-ai-backend.mohd-ongki27.workers.dev`. Redeploy Pages Preview after changing this variable. Keep Production unchanged.
+## Refresh Pages Preview to use verified Worker V4
+
+Cloudflare Pages Preview is configured to use the verified Worker Preview V4 URL. Redeploy this branch so Pages Functions load the updated `VICTORIA_WORKER_BASE_URL`. Keep Production unchanged.
