@@ -57,3 +57,6 @@ Tarif yang tercantum pada katalog Cloudflare untuk `xai/grok-imagine-video` adal
 ## Preview environment activation
 
 After changing Cloudflare Pages Preview variables or secrets, trigger a new deployment from `integrasi-cerita-pendek`; Pages applies those values to the next deployment. Keep Production variables and the `main` branch unchanged while testing.
+## Preview deployment refresh
+
+A new commit on `integrasi-cerita-pendek` triggers Cloudflare Pages Preview to load the current Preview variables and secrets. Do not merge this branch into `main` until the Preview checks pass.
