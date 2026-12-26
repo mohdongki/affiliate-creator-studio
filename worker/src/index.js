@@ -86,7 +86,7 @@ function constantTimeEqual(a,b) {
   return mismatch===0;
 }
 function authorize(request,env) {
-  const expected=typeof env?.VICTORIA_API_TOKEN==="string" ? env.VICTORIA_API_TOKEN : "";
+  const expected=typeof env?.VICTORIA_API_TOKEN==="string" ? env.VICTORIA_API_TOKEN.trim() : "";
   if (!expected) return {ok:false,status:503,error:"Worker belum memiliki secret VICTORIA_API_TOKEN. Atur secret di Cloudflare sebelum menerima tugas."};
   const header=request.headers.get("Authorization")||"";
   const supplied=header.startsWith("Bearer ") ? header.slice(7).trim() : "";
