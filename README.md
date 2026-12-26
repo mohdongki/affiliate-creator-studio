@@ -1,31 +1,53 @@
-# Affiliate Creator Studio — versi awal
+# Affiliate Creator Studio
 
-Aplikasi web responsif untuk pengelolaan kegiatan affiliate dari browser HP/desktop.
+Dashboard mobile-first untuk Affiliate dan Story Studio. Data produk, konten, serta transaksi tetap tersimpan lokal di browser pada key `acs_v1`.
 
-## Fitur yang sudah tersedia
-- Dashboard ringkas.
-- CRUD produk affiliate.
-- Rencana konten sederhana.
-- Pencatatan klik, pesanan, dan komisi secara manual.
-- Laporan dasar dan ekspor CSV.
-- Ekspor/pulihkan cadangan JSON.
-- 10 alur AI Agent berbasis template lokal.
+## Divisi
 
-## Batasan penting
-Versi ini adalah fondasi aplikasi lokal. Data disimpan di `localStorage` browser pada perangkat yang digunakan. Data tidak otomatis tersinkron ke perangkat lain dan belum terhubung ke Shopee, TikTok Shop, atau marketplace lain.
-Sepuluh agent saat ini menghasilkan template/draf lokal, bukan panggilan ke model AI. Untuk AI generatif sungguhan diperlukan backend dan API key yang disimpan aman di server, bukan di HTML publik.
+- **Affiliate Empire** — 10 profil kerja untuk riset, strategi, naskah, SEO, publishing, dan analitik.
+- **Story Studio** — 10 profil kerja untuk ide, konsep, naskah, kontinuitas, hook, storyboard, visual prompt, narasi, dan publikasi.
+- **Clipper Command** dan **Forex Quantum** — dipertahankan dari backend yang ada.
 
-## Cara mencoba
-Buka `index.html` di browser. Tidak perlu instalasi Node.js atau aplikasi tambahan.
+Story Studio menghasilkan paket ide/naskah/storyboard. Endpoint suara membuat narasi bahasa Indonesia dan file subtitle ASS bertiming. Endpoint video menggunakan model Grok Imagine Video untuk menghasilkan **satu klip MP4 vertikal 9:16 berdurasi 5, 10, atau 15 detik**.
 
-## Cara menerbitkan lewat GitHub Pages
-1. Buat repository GitHub.
-2. Unggah isi folder ini ke root repository (pastikan `index.html` berada di root).
-3. Tekan **Commit changes**.
-4. Di repository, buka **Settings → Pages**.
-5. Pada **Build and deployment**, pilih **Deploy from a branch**.
-6. Pilih branch `main`, folder `/(root)`, lalu **Save**.
-7. Tunggu proses selesai, lalu buka URL GitHub Pages yang ditampilkan.
+> Satu klip MP4 bukan hasil akhir komposit. Penggabungan beberapa klip, narasi TTS terpisah, musik, dan subtitle menjadi satu video panjang masih memerlukan tahap render/muxing. Dashboard tidak menyatakan tahap itu selesai.
 
-## Keamanan dan privasi
-Jangan masukkan password, token, atau API key ke file HTML/JS yang diunggah ke repository publik. Gunakan repository private untuk source pribadi, dan backend untuk rahasia API.
+## Arsitektur
+
+- `index.html` — dashboard. Data lokal memakai `acs_v1`.
+- `functions/` — Cloudflare Pages Functions sebagai same-origin proxy. Bearer token tidak dikirim ke browser dan tidak ditanam ke HTML.
+- `worker/src/index.js` — sumber backend Victoria AI.
+- `worker/wrangler.jsonc` — konfigurasi Wrangler dan Workers AI binding.
+
+## Deployment yang diperlukan
+
+### 1. Cloudflare Pages (Preview dan Production)
+
+Repository harus dideploy sebagai Cloudflare Pages project dengan Functions folder aktif. Branch `integrasi-cerita-pendek` menggunakan Preview deployment; branch `main` tetap production.
+
+Di **Pages → Settings → Variables and Secrets**, tambahkan secret bernama:
+
+`VICTORIA_API_TOKEN`
+
+Gunakan nilai acak rahasia yang sama dengan secret pada Worker. Tambahkan pada environment Preview terlebih dahulu. Tambahkan ke Production setelah perubahan disetujui untuk dirilis. Jangan letakkan token di HTML, GitHub, atau chat.
+
+### 2. Cloudflare Worker
+
+Deploy isi folder `worker/` sebagai Worker bernama `affiliate-ai-backend` (atau sesuaikan nama target yang benar). Pastikan binding **Workers AI** memiliki nama `AI`. Atur secret Worker `VICTORIA_API_TOKEN` dengan nilai yang sama seperti Pages. Jangan commit nilai secret.
+
+Worker harus dideploy terpisah dari Cloudflare Pages; perubahan di folder `worker/` pada GitHub tidak otomatis memperbarui Worker kecuali Worker Git deployment memang dikonfigurasi untuk folder tersebut.
+
+### 3. Uji
+
+Buka Preview deployment dan gunakan tombol **Periksa koneksi AI** pada Story Studio. Status kesiapan memeriksa binding AI dan secret Worker. Setelah itu uji satu brief Story; baru uji TTS dan klip video secara terpisah. Video berbayar memerlukan persetujuan pengguna di dashboard.
+
+## Perkiraan biaya video
+
+Tarif yang tercantum pada katalog Cloudflare untuk `xai/grok-imagine-video` adalah US$0,05/detik pada 480p dan US$0,07/detik pada 720p. Tarif/provider dapat berubah; periksa penggunaan dan tagihan Cloudflare sebelum produksi. TTS/STT, storage, dan layanan render tambahan dapat memiliki biaya terpisah.
+
+## Keamanan
+
+- Tidak ada token/API key di `index.html`.
+- Semua panggilan browser menuju `/api/*` pada origin Pages yang sama.
+- Pages Functions meneruskan request ke Worker dengan Bearer token dari secret server-side.
+- Jangan kirim atau commit password, API token, maupun rahasia provider.
