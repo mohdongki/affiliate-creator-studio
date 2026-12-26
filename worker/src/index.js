@@ -342,6 +342,21 @@ export default {
     if (!originAllowed(request,env)) return response({success:false,error:"Origin dashboard tidak diizinkan. Atur DASHBOARD_ORIGIN pada Worker."},403,request,env);
     const url = new URL(request.url);
     if(request.method==="GET" && url.pathname==="/") return response(status(env),200,request,env);
+    if(request.method==="GET" && url.pathname==="/auth-check") {
+      const authCheck=authorize(request,env);
+      if(!authCheck.ok) return response({success:false,authenticated:false,error:authCheck.error},authCheck.status,request,env);
+      const workerStatus=status(env);
+      return response({
+        success:true,
+        authenticated:true,
+        status:workerStatus.status,
+        serviceReady:workerStatus.serviceReady,
+        readiness:workerStatus.readiness,
+        totalAgents:workerStatus.totalAgents,
+        supportedModes:workerStatus.supportedModes,
+        note:"Pages-to-Worker Bearer authentication was verified."
+      },200,request,env);
+    }
     if(request.method!=="POST") return response({success:false,error:"Method not allowed"},405,request,env);
     const access=authorize(request,env);
     if(!access.ok) return response({success:false,error:access.error},access.status,request,env);
