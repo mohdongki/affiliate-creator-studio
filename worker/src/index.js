@@ -79,6 +79,12 @@ const DIVISIONS = {
 function response(data,status=200,request,env) {
   return new Response(JSON.stringify(data), {status,headers:{...corsHeaders(request,env),"Content-Type":"application/json; charset=utf-8"}});
 }
+
+async function tokenFingerprint(value) {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(String(value)));
+  return Array.from(new Uint8Array(digest).slice(0, 8), b => b.toString(16).padStart(2, "0")).join("");
+}
+
 function constantTimeEqual(a,b) {
   if (a.length!==b.length) return false;
   let mismatch=0;
@@ -343,12 +349,19 @@ export default {
     const url = new URL(request.url);
     if(request.method==="GET" && url.pathname==="/") return response(status(env),200,request,env);
     if(request.method==="GET" && url.pathname==="/auth-check") {
+      const configuredToken=typeof env?.VICTORIA_API_TOKEN==="string" ? env.VICTORIA_API_TOKEN.trim() : "";
+      const workerTokenFingerprint=configuredToken ? await tokenFingerprint(configuredToken) : null;
       const authCheck=authorize(request,env);
-      if(!authCheck.ok) return response({success:false,authenticated:false,error:authCheck.error},authCheck.status,request,env);
+      if(!authCheck.ok) return response({
+        success:false,authenticated:false,error:authCheck.error,
+        workerTokenConfigured:!!configuredToken,workerTokenFingerprint
+      },authCheck.status,request,env);
       const workerStatus=status(env);
       return response({
         success:true,
         authenticated:true,
+        workerTokenConfigured:true,
+        workerTokenFingerprint,
         status:workerStatus.status,
         serviceReady:workerStatus.serviceReady,
         readiness:workerStatus.readiness,
