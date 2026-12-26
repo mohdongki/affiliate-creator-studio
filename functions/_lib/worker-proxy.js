@@ -1,3 +1,9 @@
+
+async function tokenFingerprint(value) {
+ const digest=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(String(value)));
+ return Array.from(new Uint8Array(digest).slice(0,8),b=>b.toString(16).padStart(2,"0")).join("");
+}
+
 export async function proxyToVictoria(context,workerPath){
  const {request,env}=context,isGet=request.method==="GET";
  if(!isGet&&request.method!=="POST")return Response.json({success:false,error:"Method not allowed."},{status:405});
@@ -19,6 +25,23 @@ export async function proxyToVictoria(context,workerPath){
  if(!isGet){headers.set("Content-Type",request.headers.get("Content-Type")||"application/json");body=await request.arrayBuffer();}
  try{
   const upstream=await fetch(target+workerPath,{method:request.method,headers,body});
+  if(workerPath==="/auth-check") {
+   const raw=await upstream.text();
+   let payload;
+   try { payload=JSON.parse(raw); } catch { payload={success:false,error:"Worker mengembalikan respons non-JSON."}; }
+   const pagesTokenFingerprint=await tokenFingerprint(token);
+   const workerTokenFingerprint=payload.workerTokenFingerprint||null;
+   payload.diagnostics={
+    pagesTokenConfigured:true,
+    pagesTokenFingerprint,
+    workerTokenConfigured:payload.workerTokenConfigured===true,
+    workerTokenFingerprint,
+    fingerprintsMatch:!!workerTokenFingerprint&&workerTokenFingerprint===pagesTokenFingerprint
+   };
+   return Response.json(payload,{status:upstream.status,headers:{
+    "Cache-Control":"no-store","X-Content-Type-Options":"nosniff"
+   }});
+  }
   return new Response(upstream.body,{status:upstream.status,headers:{
    "Content-Type":upstream.headers.get("Content-Type")||"application/json; charset=utf-8",
    "Cache-Control":"no-store","X-Content-Type-Options":"nosniff"
