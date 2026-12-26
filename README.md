@@ -63,3 +63,6 @@ A new commit on `integrasi-cerita-pendek` triggers Cloudflare Pages Preview to l
 ## Fresh isolated Worker Preview
 
 This branch exists to create a new Cloudflare Worker Preview after the Previews Base secret was configured. Cloudflare copies Previews Base secrets only when a Preview is first created; this branch must use its own Worker Preview URL and must not modify Production.
+## Refresh Pages Preview for Worker V2
+
+Cloudflare Pages Preview must be redeployed after changing `VICTORIA_WORKER_BASE_URL` so Pages Functions use the new isolated Worker Preview URL. Keep Production settings and `main` unchanged.
