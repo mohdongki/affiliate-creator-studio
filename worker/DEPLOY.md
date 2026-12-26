@@ -34,3 +34,6 @@ Pages Functions akan mengirim bearer token dari secret server-side. Token tidak 
 Buka Preview Pages dari branch `integrasi-cerita-pendek`. Pada Story Studio, gunakan tombol **Periksa koneksi AI**, lalu uji pembentukan naskah, suara/subtitle, dan klip video secara terpisah.
 
 Jangan mengubah Production branch atau secret Production sampai Preview lolos pengujian dan disetujui untuk dirilis.
+## Preview secret base refresh
+
+A fresh Worker Preview deployment is required after updating the Wrangler Preview base-config secret so this preview inherits the current `VICTORIA_API_TOKEN`. Keep Production unchanged.
