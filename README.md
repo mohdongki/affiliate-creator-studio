@@ -53,3 +53,7 @@ Tarif yang tercantum pada katalog Cloudflare untuk `xai/grok-imagine-video` adal
 - Semua panggilan browser menuju `/api/*` pada origin Pages yang sama.
 - Pages Functions meneruskan request ke Worker dengan Bearer token dari secret server-side.
 - Jangan kirim atau commit password, API token, maupun rahasia provider.
+
+## Preview environment activation
+
+After changing Cloudflare Pages Preview variables or secrets, trigger a new deployment from `integrasi-cerita-pendek`; Pages applies those values to the next deployment. Keep Production variables and the `main` branch unchanged while testing.
