@@ -58,7 +58,7 @@ function probeDuration(filePath, cwd) {
     child.stderr.on("data", chunk => { stderr += chunk.toString(); });
     child.on("error", () => resolve(0));
     child.on("close", () => {
-      const match = stderr.match(/Duration:\\s*(\\d+):(\\d+):([\\d.]+)/);
+      const match = stderr.match(/Duration:\s*(\d+):(\d+):([\d.]+)/);
       if (!match) { resolve(0); return; }
       resolve(Number(match[1]) * 3600 + Number(match[2]) * 60 + Number(match[3]));
     });
