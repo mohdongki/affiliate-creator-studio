@@ -129,6 +129,9 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
 <div id="storyVoiceStatus" class="output">Audio dan subtitle belum dibuat.</div>
 <audio id="storyAudio" controls style="width:100%;display:none;margin-top:10px"></audio>
 <a id="storySubtitleDownload" class="small" style="display:none" download="subtitle-cerita.ass">Unduh subtitle ASS</a>
+<div class="actions">
+<button type="button" class="secondary" onclick="copyStorySubtitle()">Salin subtitle ASS</button>
+</div>
 <div class="story-divider"></div><h3>2. Buat klip video vertikal</h3>
 <p class="muted small">Model video menghasilkan satu klip MP4 9:16 berdurasi 5–15 detik dengan audio bawaan. Klip ini belum otomatis digabungkan dengan file narasi TTS terpisah atau subtitle ASS.</p>
 <label>Prompt visual video<textarea id="storyVideoPrompt" rows="4" placeholder="Deskripsikan adegan, karakter, gerak kamera, suasana, dan gaya visual."></textarea></label>
@@ -720,6 +723,7 @@ function extractAgentText(data) {
  buildAgents();buildOffice();render();
 
 let storyVoiceObjectUrl=null;
+let storySubtitleContent="";
 async function storyPost(path,payload){
  const response=await fetch(path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
  const data=await response.json().catch(()=>({}));
@@ -758,12 +762,16 @@ function copyStoryField(id,label){
  const value=("value" in el&&typeof el.value==="string")?el.value:el.innerText||el.textContent||"";
  return writeStoryClipboard(value,label);
 }
+function copyStorySubtitle(){
+ return writeStoryClipboard(storySubtitleContent,"Subtitle ASS");
+}
 function copyAllStoryResults(){
  const sections=[
   ["IDE / BRIEF",document.getElementById("storyPrompt")?.value],
   ["LAPORAN 10 AGEN DAN TINJAUAN VICTORIA",document.getElementById("storyAgentStatus")?.innerText],
   ["NASKAH VOICE-OVER",document.getElementById("storyNarration")?.value],
   ["PROMPT VISUAL VIDEO",document.getElementById("storyVideoPrompt")?.value],
+  ["SUBTITLE ASS",storySubtitleContent],
   ["STATUS AUDIO DAN SUBTITLE",document.getElementById("storyVoiceStatus")?.innerText],
   ["STATUS VIDEO",document.getElementById("storyVideoStatus")?.innerText]
  ];
@@ -803,6 +811,7 @@ async function runStoryVoice(){
  try{
   const data=await storyPost("/api/voice",{text,voice_id:"rex",delivery:"Narator pria dewasa Indonesia, hangat, jelas, ekspresif, tempo sedang, artikulasi natural."});
   if(!data.audio_url||!data.subtitle_ass)throw new Error("Worker tidak mengembalikan audio dan subtitle lengkap.");
+  storySubtitleContent=String(data.subtitle_ass);
   const audio=document.getElementById("storyAudio");audio.src=data.audio_url;audio.style.display="block";
   if(storyVoiceObjectUrl)URL.revokeObjectURL(storyVoiceObjectUrl);
   storyVoiceObjectUrl=URL.createObjectURL(new Blob([data.subtitle_ass],{type:"text/plain;charset=utf-8"}));
