@@ -1,14 +1,36 @@
-# Deploy Victoria Worker
+# Deploy dan uji Victoria Worker dengan Preview
 
-This Worker is deployed separately from the Cloudflare Pages dashboard.
+Worker dideploy terpisah dari Cloudflare Pages. Gunakan Preview agar Worker produksi tidak berubah.
 
-1. Deploy `worker/src/index.js` using `worker/wrangler.jsonc` to the existing `affiliate-ai-backend` Worker.
-2. Ensure the Workers AI binding is named `AI`.
-3. Set Worker secret `VICTORIA_API_TOKEN`. Use a strong random secret and store the same value as a Cloudflare Pages secret; never add it to Git.
-4. Keep the existing Worker hostname used by Pages Functions. Do not change the Worker URL unless you also change `functions/_lib/worker-proxy.js`.
-5. Verify GET `/` returns readiness status (without exposing secret values).
-6. Verify POST `/api/ai`, `/voice`, and `/video` through the Pages Preview origin after setting the Pages secret.
+## Hubungkan Worker yang sudah ada ke GitHub
 
-## Safety
+1. Cloudflare Dashboard → **Workers & Pages** → pilih Worker `affiliate-ai-backend`.
+2. Buka **Settings → Builds → Connect**.
+3. Pilih repository `mohdongki/affiliate-creator-studio`.
+4. Atur **Production branch** = `main`.
+5. Atur **Root directory** = `worker`.
+6. Aktifkan Preview builds untuk branch selain `main`.
+7. Pastikan nama Worker pada Cloudflare cocok dengan `name` di `wrangler.jsonc` (`affiliate-ai-backend`).
+8. Simpan koneksi. Branch `integrasi-cerita-pendek` akan membuat Worker Preview; branch `main` tetap menjadi deployment produksi.
 
-Do not deploy this Worker to a new hostname without updating the Pages proxy. Do not replace the existing live Worker until the backup/source and required bindings/secrets are confirmed. Video generation uses third-party Workers AI and is billable.
+Lihat **Deployments → Previews** pada Worker untuk mendapatkan Preview URL. Builds Cloudflare menggunakan `npx wrangler preview` secara default untuk branch non-production.
+
+## Secret dan binding pada Worker Preview
+
+- Pastikan binding Workers AI bernama `AI` tersedia.
+- Di Preview settings, set secret `VICTORIA_API_TOKEN` dengan nilai acak kuat.
+- Jangan masukkan token ke Wrangler JSON, source code, atau GitHub.
+
+## Arahkan Pages Preview ke Worker Preview
+
+Pada Cloudflare Pages project → **Settings → Variables and Secrets** → environment **Preview**, atur:
+- Secret `VICTORIA_API_TOKEN`: nilai yang sama persis dengan secret pada Worker Preview.
+- Variable `VICTORIA_WORKER_BASE_URL`: Preview URL Worker yang didapat dari tab Previews, tanpa path tambahan.
+
+Pages Functions akan mengirim bearer token dari secret server-side. Token tidak pernah dikirim ke browser.
+
+## Pengujian
+
+Buka Preview Pages dari branch `integrasi-cerita-pendek`. Pada Story Studio, gunakan tombol **Periksa koneksi AI**, lalu uji pembentukan naskah, suara/subtitle, dan klip video secara terpisah.
+
+Jangan mengubah Production branch atau secret Production sampai Preview lolos pengujian dan disetujui untuk dirilis.
