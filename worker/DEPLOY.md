@@ -37,3 +37,6 @@ Jangan mengubah Production branch atau secret Production sampai Preview lolos pe
 ## Preview secret base refresh
 
 A fresh Worker Preview deployment is required after updating the Wrangler Preview base-config secret so this preview inherits the current `VICTORIA_API_TOKEN`. Keep Production unchanged.
+## Fresh Preview created from Base secrets
+
+This branch is intentionally new. Cloudflare copies the Worker Previews Base secrets when this Preview is first created. Do not point Pages to an older Worker Preview deployment. After the first successful Worker Preview build, use that Preview's exact workers.dev URL in the Pages Preview variable `VICTORIA_WORKER_BASE_URL`.
