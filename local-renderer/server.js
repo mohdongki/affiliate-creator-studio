@@ -51,6 +51,20 @@ function runFfmpeg(args, cwd) {
   });
 }
 
+function probeDuration(filePath, cwd) {
+  return new Promise(resolve => {
+    const child = spawn(ffmpegPath, ["-hide_banner", "-i", filePath], { cwd, windowsHide: true });
+    let stderr = "";
+    child.stderr.on("data", chunk => { stderr += chunk.toString(); });
+    child.on("error", () => resolve(0));
+    child.on("close", () => {
+      const match = stderr.match(/Duration:\\s*(\\d+):(\\d+):([\\d.]+)/);
+      if (!match) { resolve(0); return; }
+      resolve(Number(match[1]) * 3600 + Number(match[2]) * 60 + Number(match[3]));
+    });
+  });
+}
+
 function receiveUpload(req, jobDir) {
   return new Promise((resolve, reject) => {
     let totalBytes = 0;
@@ -210,7 +224,8 @@ async function renderJob(files, jobDir) {
 
   await runFfmpeg(args, jobDir);
   const stat = await fsp.stat(outputPath);
-  return { outputPath, sizeBytes: stat.size };
+  const duration = await probeDuration(outputPath, jobDir);
+  return { outputPath, sizeBytes: stat.size, duration };
 }
 
 async function handleRender(req, res) {
@@ -238,6 +253,7 @@ async function handleRender(req, res) {
       success: true,
       download_url: "/download/" + jobId,
       clips: files.clips.length,
+      duration: result.duration,
       width: 720,
       height: 1280,
       music: !!files.musicPath,
