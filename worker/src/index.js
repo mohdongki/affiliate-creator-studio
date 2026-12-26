@@ -322,7 +322,7 @@ function status(env) {
   const tokenConfigured = typeof env?.VICTORIA_API_TOKEN === "string" && env.VICTORIA_API_TOKEN.length >= 24;
   const dashboardOriginConfigured = typeof env?.DASHBOARD_ORIGIN === "string" && env.DASHBOARD_ORIGIN.trim().length > 0;
   return {
-    status:"online",serviceReady:aiBindingAvailable && tokenConfigured && dashboardOriginConfigured,
+    status:"online",serviceReady:aiBindingAvailable && tokenConfigured,
     readiness:{aiBindingAvailable,tokenConfigured,dashboardOriginConfigured},
     app:"VICTORIA AI — NEXUS ONE",director:"Victoria",totalAgents:40,
     divisions:Object.entries(DIVISIONS).map(([mode,d])=>({
@@ -330,7 +330,7 @@ function status(env) {
       agents:d.keys.map(k=>({key:k,name:AGENTS[k][0],task:AGENTS[k][2]}))
     })),
     supportedModes:Object.keys(DIVISIONS),
-    note:"40 profil agen tersedia dalam empat divisi: Clipper, Affiliate, Story, dan Forex. Semua endpoint POST memerlukan Bearer token dari secret Cloudflare VICTORIA_API_TOKEN. Endpoint POST /voice membuat narasi Indonesia dan subtitle ASS bertiming. Endpoint POST /video menghasilkan satu klip MP4 vertikal 9:16 berdurasi 5–15 detik melalui xai/grok-imagine-video dengan biaya pihak ketiga. Penggabungan klip, narasi TTS terpisah, dan subtitle ke video final lebih panjang masih memerlukan renderer/muxer."
+    note:"40 profil agen tersedia dalam empat divisi: Clipper, Affiliate, Story, dan Forex. Semua endpoint POST memerlukan Bearer token dari secret Cloudflare VICTORIA_API_TOKEN. Akses dashboard sebaiknya melalui Pages Functions proxy; request proxy tidak meneruskan Origin dan tetap dilindungi bearer token. DASHBOARD_ORIGIN tetap digunakan sebagai pembatas bila Worker dipanggil langsung dari browser. Endpoint POST /voice membuat narasi Indonesia dan subtitle ASS bertiming. Endpoint POST /video menghasilkan satu klip MP4 vertikal 9:16 berdurasi 5–15 detik melalui xai/grok-imagine-video dengan biaya pihak ketiga. Penggabungan klip, narasi TTS terpisah, dan subtitle ke video final lebih panjang masih memerlukan renderer/muxer."
   };
 }
 export default {
