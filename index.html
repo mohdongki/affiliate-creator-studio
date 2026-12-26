@@ -19,7 +19,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
 .notice{background:#2a281b;border:1px solid #65552a;color:#f8df9c;padding:12px;border-radius:12px;font-size:13px;margin:0 0 15px}  
 .empty{padding:22px;text-align:center;color:var(--muted)}.bar{height:9px;border-radius:10px;background:#263550;overflow:hidden}.bar span{display:block;height:100%;background:var(--green)}  
 .mobilebar{display:none}.small{font-size:12px}.right{display:flex;gap:8px;align-items:center}  
-@media(max-width:850px){.app{display:block}.side{display:none}main{padding:18px 14px 90px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}.mobilebar{display:grid;position:fixed;bottom:0;left:0;right:0;background:#0e1628;border-top:1px solid var(--line);grid-template-columns:repeat(6,1fr);padding:6px;z-index:5}.mobilebar button{background:transparent;color:var(--muted);padding:8px 2px;font-size:11px}.mobilebar button.active{color:var(--blue)}.agent-grid{grid-template-columns:1fr}.top{align-items:flex-start}.top h1{font-size:22px}}  
+@media(max-width:850px){.app{display:block}.side{display:none}main{padding:18px 14px 90px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}.mobilebar{display:grid;position:fixed;bottom:0;left:0;right:0;background:#0e1628;border-top:1px solid var(--line);grid-template-columns:repeat(7,1fr);padding:6px;z-index:5}.mobilebar button{background:transparent;color:var(--muted);padding:8px 2px;font-size:11px}.mobilebar button.active{color:var(--blue)}.agent-grid{grid-template-columns:1fr}.top{align-items:flex-start}.top h1{font-size:22px}}  
 @media(max-width:420px){.grid{gap:9px}.card{padding:13px}.metric{font-size:22px}.formrow{grid-template-columns:1fr}}  /* ===== 3D AI OFFICE ===== */
 .office-wrap{background:linear-gradient(145deg,#071329,#101f3c 55%,#091326);border:1px solid #29466e;border-radius:20px;padding:16px;overflow:hidden;position:relative}
 .office-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
@@ -65,12 +65,13 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
 .office-selected strong{color:#8ed4ff}
 @media(max-width:700px){.office-world{height:510px;min-height:420px}.office-agent-list{grid-template-columns:repeat(2,minmax(0,1fr))}.office-wrap{padding:9px}}
 
+.story-card h3{margin:18px 0 8px}.story-divider{height:1px;background:var(--line);margin:20px 0}.story-consent{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin:8px 0}.story-consent input{width:auto;min-width:16px}.story-card .actions{align-items:center}
 </style></head>
 
 <body>  
 <div class="app">  
 <aside class="side"><div class="brand">✦ Affiliate <span>Creator</span><br>Studio</div><nav class="nav" id="sideNav">  
-<button class="active" data-page="dashboard">▦ &nbsp; Dashboard</button><button data-page="office3d">🏢 &nbsp; Kantor 3D</button><button data-page="products">▣ &nbsp; Produk</button><button data-page="content">✎ &nbsp; Konten</button><button data-page="transactions">↗ &nbsp; Transaksi</button><button data-page="agents">✧ &nbsp; 30 AI Agent</button><button data-page="reports">▤ &nbsp; Laporan</button><button data-page="settings">⚙ &nbsp; Pengaturan</button></nav>  
+<button class="active" data-page="dashboard">▦ &nbsp; Dashboard</button><button data-page="office3d">🏢 &nbsp; Kantor 3D</button><button data-page="products">▣ &nbsp; Produk</button><button data-page="content">✎ &nbsp; Konten</button><button data-page="story">🎬 &nbsp; Cerita Pendek</button><button data-page="transactions">↗ &nbsp; Transaksi</button><button data-page="agents">✧ &nbsp; 40 AI Agent</button><button data-page="reports">▤ &nbsp; Laporan</button><button data-page="settings">⚙ &nbsp; Pengaturan</button></nav>  
 <div class="side-note">Versi awal • Data tersimpan di perangkat ini<br><span class="pill">Local demo</span></div></aside>  
 <main>  
 <header class="top"><div><div class="eyebrow">Creator workspace</div><h1 id="pageTitle">Dashboard</h1><div class="muted small">Kelola produk, konten, dan performa affiliate.</div></div><div class="right"><span class="pill">● Offline-ready</span></div></header>  
@@ -106,9 +107,36 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
 <div class="card"><h2>Catat performa</h2><form id="transactionForm"><div class="formrow"><label>Produk<select name="product" id="transactionProduct"></select></label><label>Tanggal<input name="date" type="date"></label><label>Klik<input name="clicks" type="number" min="0" value="0"></label><label>Pesanan<input name="orders" type="number" min="0" value="0"></label><label>Komisi (Rp)<input name="commission" type="number" min="0" value="0"></label><label>Platform<select name="platform"><option>Shopee</option><option>TikTok Shop</option><option>Lazada</option><option>Tokopedia</option><option>Lainnya</option></select></label></div><button>Simpan transaksi</button></form></div>  
 <div class="card" style="margin-top:14px"><h2>Riwayat transaksi</h2><div class="table-wrap"><table><thead><tr><th>Tanggal</th><th>Produk</th><th>Klik</th><th>Pesanan</th><th>Komisi</th><th></th></tr></thead><tbody id="transactionsBody"></tbody></table></div></div>  
 </section>  
+
+<section id="story" class="section">
+<div class="card story-card">
+<div class="card-head"><h2>Story Studio — Produksi Cerita Pendek</h2><span class="pill">10 agen khusus</span></div>
+<p class="muted small">Masukkan ide. Sepuluh agen menyusun konsep, naskah, storyboard, prompt visual, narasi, dan paket publikasi.</p>
+<label>Ide atau topik cerita<textarea id="storyPrompt" rows="4" placeholder="Contoh: Fakta unik tentang kota yang pernah hilang dari peta. Buat cerita 45 detik, informatif, dan jangan mengarang fakta."></textarea></label>
+<div class="actions"><button type="button" onclick="runStoryDivision()">▶ Jalankan 10 Agen Cerita</button><button type="button" class="secondary" onclick="checkVictoriaStatus()">Periksa koneksi AI</button></div>
+<div id="storyAgentStatus" class="output">Belum ada produksi cerita.</div>
+<div class="story-divider"></div><h3>1. Naskah narasi</h3>
+<p class="muted small">Periksa dan koreksi naskah sebelum membuat suara. Naskah dari agen Script Writer akan dimasukkan otomatis.</p>
+<label>Naskah voice-over<textarea id="storyNarration" rows="8" placeholder="Naskah cerita yang sudah diperiksa akan muncul di sini."></textarea></label>
+<div class="actions"><label class="story-consent"><input type="checkbox" id="storyVoiceConsent"> Saya memahami layanan TTS/STT pihak ketiga dapat dikenakan biaya.</label><button type="button" onclick="runStoryVoice()">Buat suara Indonesia + subtitle bertiming</button></div>
+<div id="storyVoiceStatus" class="output">Audio dan subtitle belum dibuat.</div>
+<audio id="storyAudio" controls style="width:100%;display:none;margin-top:10px"></audio>
+<a id="storySubtitleDownload" class="small" style="display:none" download="subtitle-cerita.ass">Unduh subtitle ASS</a>
+<div class="story-divider"></div><h3>2. Buat klip video vertikal</h3>
+<p class="muted small">Model video menghasilkan satu klip MP4 9:16 berdurasi 5–15 detik dengan audio bawaan. Klip ini belum otomatis digabungkan dengan file narasi TTS terpisah atau subtitle ASS.</p>
+<label>Prompt visual video<textarea id="storyVideoPrompt" rows="4" placeholder="Deskripsikan adegan, karakter, gerak kamera, suasana, dan gaya visual."></textarea></label>
+<div class="formrow"><label>Durasi klip<select id="storyVideoDuration"><option value="5">5 detik</option><option value="10">10 detik</option><option value="15">15 detik</option></select></label><label>Resolusi<select id="storyVideoResolution"><option value="480p">480p</option><option value="720p">720p</option></select></label></div>
+<p id="storyVideoEstimate" class="small muted">Perkiraan biaya video akan ditampilkan di sini.</p>
+<label class="story-consent"><input type="checkbox" id="storyVideoConsent"> Saya menyetujui estimasi biaya video yang ditampilkan.</label>
+<div class="actions"><button type="button" onclick="runStoryVideo()">Buat klip MP4 9:16</button></div>
+<div id="storyVideoStatus" class="output">Klip video belum dibuat.</div>
+<video id="storyVideo" controls playsinline style="display:none;width:min(100%,360px);max-height:640px;margin-top:12px;background:#000;border-radius:12px"></video>
+<p><a id="storyVideoDownload" target="_blank" rel="noopener" style="display:none">Buka / unduh MP4</a></p>
+<div class="notice">Catatan: URL hasil video dapat bersifat sementara. Unduh setelah selesai. Penggabungan beberapa klip, narasi TTS terpisah, musik, dan subtitle ke satu video final yang lebih panjang masih memerlukan renderer/muxer.</div>
+</div></section>
 <section id="agents" class="section">  
 <div class="card">
-<h2>Pusat Kendali VICTORIA — 30 AI Agent</h2>
+<h2>Pusat Kendali VICTORIA — 40 AI Agent</h2>
 <p class="muted small">Uji seluruh agen dalam satu divisi sekaligus. Masukkan satu instruksi, lalu pilih divisi yang ingin diuji.</p>
 <label>Instruksi pengujian<textarea id="divisionPrompt" placeholder="Contoh Clipper: Buat rencana klip 30 detik dari topik tips memperbaiki barang rumah tangga.
 Contoh Affiliate: Riset dan susun konten untuk produk botol minum; jangan mengarang spesifikasi.
@@ -128,7 +156,7 @@ Contoh Forex: Evaluasi strategi demo berdasarkan aturan yang saya berikan; janga
 <div class="card" style="margin-top:14px"><div class="card-head"><h2>Ringkasan</h2><button class="secondary" onclick="exportCSV()">Ekspor CSV</button></div><p id="reportText" class="muted">Belum ada data transaksi.</p><div class="bar"><span id="conversionBar" style="width:0%"></span></div><p class="small muted">Rasio pesanan terhadap klik (berdasarkan data yang kamu catat).</p></div></section>  
 <section id="settings" class="section"><div class="card"><h2>Pengaturan & cadangan data</h2><p class="muted small">Data tersimpan di localStorage browser pada perangkat ini. Hapus data browser dapat menghilangkan data, jadi ekspor cadangan secara berkala.</p><div class="actions"><button onclick="backup()">Unduh cadangan JSON</button><label style="margin:0"><input type="file" accept="application/json" id="restoreFile"></label><button class="secondary" onclick="restore()">Pulihkan JSON</button><button class="danger" onclick="clearData()">Hapus semua data</button></div><p class="small muted">Nama workspace: Affiliate Creator Studio • Versi 1.0 awal</p></div></section>  
 </main></div>  
-<nav class="mobilebar" id="mobileNav"><button class="active" data-page="dashboard">▦<br>Home</button><button data-page="office3d">🏢<br>Kantor 3D</button><button data-page="products">▣<br>Produk</button><button data-page="content">✎<br>Konten</button><button data-page="agents">✧<br>Agent</button><button data-page="reports">▤<br>Laporan</button></nav>  
+<nav class="mobilebar" id="mobileNav"><button class="active" data-page="dashboard">▦<br>Home</button><button data-page="office3d">🏢<br>Kantor 3D</button><button data-page="products">▣<br>Produk</button><button data-page="content">✎<br>Konten</button><button data-page="story">🎬<br>Cerita</button><button data-page="agents">✧<br>Agent</button><button data-page="reports">▤<br>Laporan</button></nav>  
 <script>  
 const KEY='acs_v1';  
 let state=load();  
@@ -163,7 +191,7 @@ function load(){try{return JSON.parse(localStorage.getItem(KEY))||{products:[],c
 function save(){localStorage.setItem(KEY,JSON.stringify(state));render()}  
 function money(n){return new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(Number(n)||0)}  
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}  
-function go(page){document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===page));document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===page));document.getElementById('pageTitle').textContent=({dashboard:'Dashboard',office3d:'Kantor AI 3D',products:'Produk Affiliate',content:'Rencana Konten',transactions:'Transaksi',agents:'30 AI Agent',reports:'Laporan',settings:'Pengaturan'})[page];render()}  
+function go(page){document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===page));document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===page));document.getElementById('pageTitle').textContent=({dashboard:'Dashboard',office3d:'Kantor AI 3D',products:'Produk Affiliate',content:'Rencana Konten',transactions:'Transaksi',agents:'40 AI Agent',story:'Story Studio',reports:'Laporan',settings:'Pengaturan'})[page];render()}  
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));  
 document.getElementById('productForm').addEventListener('submit',e=>{e.preventDefault();let f=new FormData(e.target);state.products.push({id:Date.now(),name:f.get('name'),platform:f.get('platform'),price:+f.get('price')||0,link:f.get('link'),notes:f.get('notes')});e.target.reset();save();alert('Produk disimpan di perangkat ini.')});  
 document.getElementById('contentForm').addEventListener('submit',e=>{e.preventDefault();let f=new FormData(e.target);state.contents.push({id:Date.now(),title:f.get('title'),platform:f.get('platform'),date:f.get('date'),status:f.get('status'),notes:f.get('notes')});e.target.reset();save();alert('Rencana konten disimpan.')});  
@@ -210,7 +238,7 @@ function buildAgents() {
 
 async function callAgentAPI(index, prompt) {
   const response = await fetch(
-    'https://affiliate-ai-backend.mohd-ongki27.workers.dev/api/ai',
+    '/api/ai',
     {
       method: 'POST',
       headers: {
@@ -249,7 +277,7 @@ async function runDivisionTest(mode) {
   out.dataset.running = 'true';
   out.textContent = 'Victoria sedang menjalankan 10 agen ' + labels[mode] + ' secara bersamaan...';
   try {
-    const response = await fetch('https://affiliate-ai-backend.mohd-ongki27.workers.dev/api/ai', {
+    const response = await fetch('/api/ai', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ mode, prompt })
@@ -680,6 +708,80 @@ function extractAgentText(data) {
   return String(value ?? '');
 }
  buildAgents();buildOffice();render();
+
+let storyVoiceObjectUrl=null;
+async function storyPost(path,payload){
+ const response=await fetch(path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+ const data=await response.json().catch(()=>({}));
+ if(!response.ok)throw new Error(data.error||data.detail||("HTTP "+response.status));return data;
+}
+async function runStoryDivision(){
+ const prompt=document.getElementById("storyPrompt").value.trim();
+ if(!prompt){alert("Masukkan ide cerita terlebih dahulu.");return;}
+ if(prompt.length>1000){alert("Brief cerita maksimal 1.000 karakter.");return;}
+ const out=document.getElementById("storyAgentStatus");if(out.dataset.running==="true")return;
+ out.dataset.running="true";out.textContent="Victoria sedang mengoordinasikan 10 agen Story Studio...";
+ try{
+  const data=await storyPost("/api/ai",{mode:"story-office",prompt}),agents=data.agents||{};
+  out.textContent=[
+   "STORY STUDIO — "+(data.division||"Cerita Pendek"),
+   "Status panggilan model: "+(data.executionStatus||(data.success?"BERHASIL":"PARSIAL")),
+   "Keluaran agen: "+(data.completedAgents??0)+"/10","Status tinjauan: "+(data.qualityStatus||"Perlu diperiksa"),"",
+   ...Object.entries(agents).map(([key,a])=>"AGEN: "+(a.agent||key)+" ["+(a.success?"BERHASIL":"GAGAL")+"]\n"+String(a.success?a.result:(a.error||a.result||"Tidak ada hasil"))+"\n"),
+   "TINJAUAN VICTORIA\n"+String(data.result||data.directorReview?.result||"Tidak ada ringkasan.")
+  ].join("\n");
+  if(agents.story_script?.success&&agents.story_script.result)document.getElementById("storyNarration").value=agents.story_script.result;
+  const visual=agents.story_visual?.result||"",board=agents.story_storyboard?.result||"";
+  if(visual||board)document.getElementById("storyVideoPrompt").value="Video cerita sinematik vertikal 9:16; jaga karakter dan gaya visual konsisten.\n"+String(visual).slice(0,1800)+"\n"+String(board).slice(0,1200);
+ }catch(error){out.textContent="PRODUKSI CERITA GAGAL: "+error.message;}
+ finally{out.dataset.running="false";}
+}
+async function runStoryVoice(){
+ const text=document.getElementById("storyNarration").value.trim();
+ if(!text){alert("Masukkan atau hasilkan naskah narasi terlebih dahulu.");return;}
+ if(!document.getElementById("storyVoiceConsent").checked){alert("Centang persetujuan biaya TTS/STT terlebih dahulu.");return;}
+ const out=document.getElementById("storyVoiceStatus");out.textContent="Membuat narasi Indonesia dan menyelaraskan timestamp subtitle...";
+ try{
+  const data=await storyPost("/api/voice",{text,voice_id:"rex",delivery:"Narator pria dewasa Indonesia, hangat, jelas, ekspresif, tempo sedang, artikulasi natural."});
+  if(!data.audio_url||!data.subtitle_ass)throw new Error("Worker tidak mengembalikan audio dan subtitle lengkap.");
+  const audio=document.getElementById("storyAudio");audio.src=data.audio_url;audio.style.display="block";
+  if(storyVoiceObjectUrl)URL.revokeObjectURL(storyVoiceObjectUrl);
+  storyVoiceObjectUrl=URL.createObjectURL(new Blob([data.subtitle_ass],{type:"text/plain;charset=utf-8"}));
+  const link=document.getElementById("storySubtitleDownload");link.href=storyVoiceObjectUrl;link.style.display="inline-block";
+  out.textContent="Narasi dibuat. Durasi terdeteksi: "+Number(data.duration||0).toFixed(1)+" detik. Kata bertimestamp: "+Number(data.word_count||0)+". Dengarkan audio dan periksa subtitle.";
+ }catch(error){out.textContent="PEMBUATAN NARASI GAGAL: "+error.message;}
+}
+function updateStoryVideoEstimate(){
+ const duration=Number(document.getElementById("storyVideoDuration").value||5),resolution=document.getElementById("storyVideoResolution").value;
+ const rate=resolution==="720p"?0.07:0.05,total=duration*rate;
+ document.getElementById("storyVideoEstimate").textContent="Perkiraan biaya video: USD "+total.toFixed(2)+" ("+duration+" detik, "+resolution+"). TTS/STT dihitung terpisah.";
+}
+async function runStoryVideo(){
+ const prompt=document.getElementById("storyVideoPrompt").value.trim();
+ if(!prompt){alert("Masukkan prompt visual terlebih dahulu.");return;}
+ if(!document.getElementById("storyVideoConsent").checked){alert("Centang persetujuan biaya video terlebih dahulu.");return;}
+ const duration=Number(document.getElementById("storyVideoDuration").value||5),resolution=document.getElementById("storyVideoResolution").value;
+ const out=document.getElementById("storyVideoStatus");out.textContent="Mengirim permintaan ke model video...";
+ try{
+  const data=await storyPost("/api/video",{prompt,duration,resolution,aspect_ratio:"9:16",confirm_paid:true});
+  if(!data.video_url)throw new Error("Provider tidak mengembalikan URL video.");
+  const video=document.getElementById("storyVideo");video.src=data.video_url;video.style.display="block";
+  const link=document.getElementById("storyVideoDownload");link.href=data.video_url;link.style.display="inline-block";
+  out.textContent="Klip MP4 dibuat: "+duration+" detik, vertikal 9:16, "+resolution+". Audio bawaan berasal dari model video; belum digabung dengan narasi TTS terpisah.";
+ }catch(error){out.textContent="PEMBUATAN VIDEO GAGAL: "+error.message;}
+}
+async function checkVictoriaStatus(){
+ const out=document.getElementById("storyAgentStatus");out.textContent="Memeriksa koneksi Worker...";
+ try{
+  const response=await fetch("/api/status",{cache:"no-store"}),data=await response.json();
+  if(!response.ok)throw new Error(data.error||("HTTP "+response.status));
+  out.textContent="Worker: "+(data.serviceReady?"SIAP":"BELUM SIAP")+"\nProfil agen: "+data.totalAgents+"\nDivisi: "+(data.supportedModes||[]).join(", ")+"\nPemeriksaan: "+JSON.stringify(data.readiness||{});
+ }catch(error){out.textContent="KONEKSI WORKER BELUM BERHASIL: "+error.message;}
+}
+document.getElementById("storyVideoDuration").addEventListener("change",updateStoryVideoEstimate);
+document.getElementById("storyVideoResolution").addEventListener("change",updateStoryVideoEstimate);
+updateStoryVideoEstimate();
+
 </script>
 
 <script type="module">  
